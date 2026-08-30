@@ -1,0 +1,401 @@
+vulnA_type,vulnA_cvss_exploit,vulnA_cvss_impact,vulnA_auth_required,vulnA_input_type,vulnA_privilege,vulnA_exposes_session,vulnB_type,vulnB_cvss_exploit,vulnB_cvss_impact,vulnB_auth_required,vulnB_input_type,vulnB_privilege,vulnB_exposes_session,same_scope,chainable
+CSRF,6.2,3.7,1,cookie,admin,0,XSS,7.2,3.8,1,parameter,none,1,1,1
+Weak Session Handling,3.7,5.8,0,cookie,none,1,SSRF,6.0,5.6,0,url,none,1,1,1
+LFI,7.2,6.6,0,file,none,0,XSS,8.3,3.9,0,parameter,admin,1,1,1
+CSRF,6.6,4.1,0,header,none,0,SQLi,6.6,6.8,0,parameter,admin,0,1,1
+Open Redirect,3.8,3.8,0,url,admin,0,SSRF,7.3,5.2,0,url,user,0,1,0
+File Upload,6.0,6.6,0,file,none,0,SQLi,6.7,7.7,0,parameter,admin,0,1,1
+Weak Session Handling,3.3,4.1,0,cookie,admin,1,Open Redirect,3.2,2.1,0,parameter,admin,0,1,1
+Weak Session Handling,5.3,5.0,0,cookie,user,1,LFI,7.2,7.2,0,parameter,admin,0,0,0
+Weak Session Handling,3.5,6.3,0,cookie,admin,1,SQLi,6.1,8.8,0,parameter,none,1,0,0
+CSRF,6.4,5.9,0,cookie,none,0,Open Redirect,5.8,1.5,0,parameter,none,0,0,0
+LFI,8.0,6.9,0,file,none,0,SSRF,5.2,5.1,0,parameter,none,1,1,1
+XSS,5.3,2.7,0,parameter,admin,1,File Upload,6.8,7.3,1,file,user,0,1,1
+SSRF,6.4,7.9,0,parameter,none,0,Weak Session Handling,4.0,6.6,0,cookie,admin,1,1,1
+SQLi,7.3,8.6,0,parameter,admin,0,CSRF,6.5,5.9,0,cookie,none,0,1,1
+XSS,6.5,5.0,0,cookie,user,1,IDOR,7.9,7.0,1,url,none,0,1,0
+Weak Session Handling,5.2,4.2,0,cookie,none,0,XSS,5.3,2.6,0,parameter,user,1,0,0
+XSS,6.7,3.8,0,cookie,none,1,CSRF,4.9,3.8,1,header,user,0,0,0
+Open Redirect,3.2,1.6,0,parameter,none,0,CSRF,5.1,3.5,0,header,admin,0,0,0
+Weak Session Handling,5.8,4.3,0,header,none,0,LFI,7.2,5.5,0,parameter,admin,0,1,0
+Weak Session Handling,3.8,6.7,1,header,user,1,Open Redirect,4.0,1.4,0,url,admin,0,1,0
+CSRF,6.8,5.1,1,cookie,user,0,Weak Session Handling,3.4,4.4,0,cookie,user,1,1,1
+Weak Session Handling,5.9,6.2,0,cookie,none,0,SSRF,7.4,8.5,1,url,user,0,0,0
+LFI,7.4,5.3,0,file,none,0,IDOR,7.8,5.0,0,parameter,none,1,1,1
+CSRF,5.1,4.5,0,header,none,1,LFI,7.9,5.5,0,file,none,0,1,1
+File Upload,5.8,7.0,1,file,user,1,SSRF,6.3,7.1,0,parameter,user,0,0,0
+File Upload,6.2,6.2,1,file,user,0,CSRF,4.9,3.4,0,header,admin,0,1,0
+SSRF,5.9,5.8,0,url,user,0,XSS,7.7,3.5,0,parameter,admin,1,1,1
+File Upload,6.5,8.0,0,file,none,0,CSRF,4.1,6.0,0,cookie,user,0,1,0
+SSRF,6.2,5.6,0,parameter,user,0,Open Redirect,5.4,3.1,0,url,none,0,0,0
+Weak Session Handling,5.9,6.7,0,header,admin,1,File Upload,4.5,8.4,1,file,admin,0,0,0
+SQLi,7.3,8.1,0,parameter,user,0,LFI,5.2,5.5,0,parameter,admin,0,1,1
+Open Redirect,3.2,3.5,0,url,admin,0,SSRF,5.0,6.4,0,url,admin,0,1,0
+SQLi,6.7,7.3,1,parameter,admin,0,Open Redirect,4.2,1.5,0,url,admin,0,0,0
+XSS,7.6,2.4,0,parameter,user,1,CSRF,4.6,4.0,0,header,user,0,0,0
+CSRF,4.1,4.6,0,header,none,0,Open Redirect,5.3,3.0,0,url,none,0,1,0
+Open Redirect,4.7,1.7,0,parameter,none,0,CSRF,6.9,5.2,0,cookie,user,1,1,1
+SSRF,7.8,5.8,0,parameter,none,0,Weak Session Handling,3.9,6.1,0,cookie,user,1,1,0
+File Upload,6.5,8.3,1,file,admin,0,XSS,6.8,2.5,0,cookie,admin,0,1,0
+SSRF,6.0,6.0,0,url,user,0,LFI,6.4,6.8,0,parameter,user,0,1,1
+LFI,5.8,6.8,0,parameter,admin,0,File Upload,4.3,7.9,1,file,admin,0,1,1
+XSS,6.2,3.2,0,cookie,user,1,CSRF,5.0,6.0,0,header,admin,0,1,1
+SQLi,6.4,7.6,0,parameter,none,1,File Upload,5.5,7.9,0,file,none,0,1,1
+LFI,7.1,5.4,1,parameter,admin,0,XSS,8.8,3.9,0,parameter,none,1,1,1
+IDOR,5.8,6.6,1,parameter,user,0,XSS,7.3,4.1,0,cookie,none,0,1,0
+SQLi,7.4,7.3,0,parameter,user,0,SSRF,5.2,8.8,1,parameter,admin,0,1,1
+IDOR,5.5,5.2,0,url,user,1,CSRF,4.9,3.8,0,cookie,admin,0,1,1
+SQLi,6.3,6.7,1,parameter,none,1,SSRF,5.5,6.2,0,url,user,0,1,0
+LFI,6.3,6.8,0,file,admin,0,Open Redirect,3.3,3.9,0,url,admin,0,1,0
+IDOR,6.6,5.3,1,url,admin,0,Open Redirect,5.9,2.4,0,parameter,admin,1,1,1
+Open Redirect,5.0,2.2,0,url,user,1,LFI,5.8,5.3,0,parameter,admin,0,1,0
+Weak Session Handling,4.9,5.5,0,cookie,none,1,File Upload,4.4,6.2,0,file,none,1,1,1
+IDOR,6.7,5.7,1,parameter,user,0,LFI,6.9,5.5,0,file,admin,0,1,1
+Open Redirect,4.4,1.4,0,url,none,0,SQLi,8.4,7.2,0,parameter,none,1,1,1
+Open Redirect,4.3,2.5,0,parameter,user,0,IDOR,7.6,6.9,1,url,none,0,1,0
+Open Redirect,4.2,3.0,0,url,user,0,SSRF,5.4,8.9,0,parameter,user,1,0,1
+IDOR,7.6,6.9,1,url,user,0,SSRF,6.2,5.3,0,url,user,0,0,0
+Weak Session Handling,4.9,4.7,0,header,none,1,XSS,6.7,2.3,0,parameter,user,1,1,0
+File Upload,4.9,6.5,1,file,admin,0,XSS,5.7,2.5,0,cookie,admin,1,1,1
+SQLi,7.9,7.4,0,parameter,user,0,Open Redirect,3.5,2.3,0,parameter,admin,0,1,1
+LFI,8.0,7.6,1,file,admin,0,SQLi,6.9,8.1,1,parameter,user,1,0,0
+XSS,8.3,4.7,0,parameter,admin,0,Open Redirect,3.7,1.6,0,url,admin,1,1,0
+Open Redirect,4.7,3.2,1,parameter,user,0,XSS,5.7,2.4,0,cookie,admin,1,1,1
+Open Redirect,5.2,2.0,0,url,none,0,LFI,5.7,7.0,0,file,admin,0,0,1
+Weak Session Handling,4.4,6.0,0,header,admin,0,CSRF,4.3,3.7,1,header,admin,0,1,1
+LFI,5.4,5.1,1,file,none,1,SSRF,7.7,5.5,0,url,admin,0,1,1
+CSRF,5.8,5.8,1,header,none,0,Open Redirect,5.9,3.6,1,parameter,admin,0,1,1
+LFI,7.9,7.8,0,parameter,admin,0,SQLi,7.9,8.9,1,parameter,none,0,0,0
+Weak Session Handling,4.8,6.4,0,cookie,admin,1,SQLi,8.6,6.4,1,parameter,none,1,0,0
+File Upload,5.8,5.1,1,file,admin,0,SQLi,6.3,6.2,0,parameter,admin,0,1,1
+XSS,6.8,4.9,1,cookie,user,1,LFI,5.3,7.1,0,parameter,user,0,1,1
+Weak Session Handling,4.1,5.8,0,header,none,1,File Upload,4.3,7.6,0,file,user,0,1,1
+Open Redirect,4.2,1.3,0,parameter,user,0,SSRF,7.1,6.9,1,parameter,none,0,1,0
+IDOR,6.8,5.7,1,parameter,user,0,XSS,7.7,4.3,0,parameter,user,1,1,1
+SQLi,8.0,6.7,1,parameter,none,0,IDOR,6.7,6.4,0,parameter,admin,0,0,0
+IDOR,7.1,4.9,1,parameter,none,0,LFI,6.7,6.2,1,parameter,none,0,1,0
+File Upload,5.1,7.9,0,file,none,0,IDOR,7.3,4.1,1,url,admin,0,1,1
+SQLi,7.0,6.3,0,parameter,admin,0,CSRF,4.1,4.2,0,cookie,none,0,1,1
+LFI,6.0,5.0,0,parameter,none,0,Weak Session Handling,5.1,5.5,0,header,none,1,1,1
+Open Redirect,5.6,2.7,0,parameter,user,1,CSRF,4.1,4.0,0,header,admin,0,1,1
+SQLi,7.8,7.6,0,parameter,admin,0,SSRF,6.0,5.7,0,parameter,admin,0,0,0
+IDOR,5.3,4.8,1,parameter,admin,1,SQLi,8.9,7.9,0,parameter,admin,0,1,1
+File Upload,4.5,5.3,1,file,user,0,Weak Session Handling,4.1,4.2,0,cookie,none,1,1,0
+CSRF,5.4,4.7,0,cookie,user,0,SSRF,6.7,5.8,0,parameter,none,0,0,0
+CSRF,4.1,5.1,0,cookie,user,0,IDOR,5.8,5.2,1,parameter,admin,0,1,1
+SSRF,5.8,8.4,0,parameter,user,1,LFI,7.0,7.8,0,file,none,0,0,0
+SSRF,7.4,7.7,0,parameter,admin,0,File Upload,5.5,5.1,1,file,user,0,1,1
+IDOR,5.2,6.5,1,parameter,admin,0,Weak Session Handling,5.3,4.4,0,cookie,none,0,0,0
+IDOR,5.1,5.1,0,url,admin,0,Open Redirect,5.2,2.3,0,parameter,user,0,1,1
+Open Redirect,5.3,3.3,0,parameter,none,0,Weak Session Handling,5.4,4.4,0,header,user,1,1,1
+CSRF,4.3,3.5,0,cookie,user,1,LFI,7.7,7.5,0,parameter,user,1,1,1
+CSRF,4.7,4.0,1,header,none,1,File Upload,4.9,8.3,0,file,admin,0,1,0
+XSS,5.9,2.4,0,cookie,none,0,LFI,5.7,5.4,0,file,none,0,0,0
+XSS,7.9,2.9,1,cookie,none,1,SQLi,6.6,8.0,0,parameter,none,0,1,1
+Weak Session Handling,4.2,5.4,0,header,user,1,XSS,6.4,2.2,0,parameter,admin,0,1,0
+Weak Session Handling,5.4,4.5,0,header,admin,1,File Upload,4.5,5.5,0,file,none,0,1,1
+XSS,8.7,3.5,0,cookie,user,1,File Upload,5.9,6.1,0,file,admin,0,1,1
+SSRF,7.7,6.5,0,url,admin,0,Open Redirect,5.8,2.6,0,parameter,none,0,0,0
+LFI,5.3,6.0,0,file,admin,0,File Upload,4.5,6.8,1,file,admin,0,1,1
+XSS,7.7,3.2,0,parameter,none,1,CSRF,5.8,5.3,1,cookie,none,0,1,1
+XSS,7.7,4.8,0,parameter,admin,1,IDOR,6.1,4.9,1,parameter,none,0,1,1
+Weak Session Handling,3.8,4.8,0,header,admin,0,CSRF,5.5,3.4,0,header,none,0,1,1
+File Upload,6.1,7.2,1,file,none,0,Weak Session Handling,5.8,5.9,0,cookie,none,0,0,0
+Open Redirect,4.1,2.7,0,url,admin,0,XSS,5.3,3.2,0,cookie,admin,1,1,1
+IDOR,6.9,5.3,0,url,none,0,File Upload,6.3,7.6,1,file,user,0,0,0
+Weak Session Handling,3.9,4.5,0,cookie,user,0,IDOR,6.6,4.9,1,parameter,admin,0,1,1
+Weak Session Handling,4.5,4.5,0,cookie,none,1,CSRF,6.2,4.8,0,cookie,none,1,0,0
+LFI,7.3,6.2,0,file,admin,0,SQLi,7.9,6.9,0,parameter,user,0,1,1
+SSRF,6.4,6.4,1,url,admin,0,Open Redirect,4.0,2.2,0,url,user,0,1,0
+IDOR,5.2,6.8,0,url,none,0,CSRF,6.7,5.4,0,header,none,0,1,0
+Open Redirect,4.5,1.3,0,parameter,none,0,LFI,6.1,5.2,0,file,user,0,0,0
+LFI,7.3,6.1,0,parameter,user,0,File Upload,4.2,7.0,0,file,admin,0,1,1
+SSRF,7.4,6.4,0,parameter,none,0,File Upload,5.2,5.2,1,file,user,0,1,1
+IDOR,7.8,5.0,1,url,admin,0,File Upload,6.5,7.1,0,file,user,0,1,1
+SSRF,7.4,7.9,0,parameter,admin,0,LFI,7.9,7.3,0,parameter,admin,1,1,1
+SSRF,7.5,6.0,0,parameter,none,1,IDOR,5.9,4.5,0,url,admin,0,0,0
+XSS,7.1,3.7,0,cookie,admin,1,IDOR,7.9,5.4,1,url,admin,0,1,1
+LFI,5.6,5.7,0,parameter,user,0,Open Redirect,5.1,3.1,0,parameter,user,0,0,0
+LFI,6.7,6.6,0,file,user,0,CSRF,6.4,3.9,1,cookie,user,0,1,0
+SQLi,8.5,6.8,0,parameter,none,1,Weak Session Handling,5.2,4.7,1,cookie,admin,1,1,1
+Open Redirect,5.0,1.4,0,url,user,0,CSRF,6.6,4.4,0,header,user,0,1,0
+SQLi,8.7,6.5,0,parameter,none,0,XSS,6.6,3.5,0,cookie,none,1,1,1
+File Upload,5.4,7.6,0,file,admin,0,LFI,5.6,5.3,1,file,admin,0,1,1
+LFI,5.5,7.6,0,file,admin,0,SQLi,7.2,6.3,0,parameter,user,0,1,1
+Open Redirect,5.9,1.9,0,url,user,0,LFI,7.1,5.2,1,file,none,0,1,0
+LFI,6.9,7.8,0,parameter,none,0,CSRF,5.4,4.4,0,header,user,0,0,0
+SQLi,8.0,7.8,0,parameter,admin,0,Weak Session Handling,3.2,5.7,1,cookie,admin,1,1,1
+Open Redirect,5.0,3.2,0,parameter,none,0,CSRF,5.5,4.4,1,header,admin,0,1,0
+XSS,7.3,2.1,0,parameter,admin,0,SQLi,8.8,6.2,0,parameter,user,0,0,0
+SSRF,8.0,6.5,0,url,user,1,File Upload,6.9,8.5,1,file,none,0,1,1
+SQLi,8.3,8.9,0,parameter,admin,0,XSS,5.9,3.4,0,parameter,admin,0,1,1
+XSS,5.8,2.3,1,parameter,none,0,SQLi,7.2,6.7,0,parameter,none,0,1,0
+File Upload,4.7,8.5,0,file,user,0,Weak Session Handling,3.2,6.8,0,cookie,admin,1,1,0
+File Upload,6.4,6.3,1,file,user,0,SSRF,7.3,6.9,0,url,admin,0,1,0
+SSRF,6.7,5.5,1,parameter,user,0,Weak Session Handling,5.8,6.5,1,cookie,none,1,1,0
+CSRF,6.4,4.8,0,cookie,user,0,SQLi,8.7,6.9,0,parameter,none,0,1,0
+Open Redirect,5.1,3.1,0,url,admin,0,SQLi,6.8,7.4,0,parameter,user,0,0,0
+Open Redirect,5.7,2.1,0,url,admin,1,File Upload,4.8,8.7,0,file,user,0,1,1
+SQLi,7.7,8.8,0,parameter,admin,0,Open Redirect,4.5,1.5,0,url,none,0,1,1
+Weak Session Handling,4.6,6.5,1,cookie,none,1,XSS,8.4,2.7,0,parameter,none,1,1,1
+Open Redirect,3.0,2.6,0,url,admin,0,Weak Session Handling,4.6,4.9,0,header,none,1,1,1
+SQLi,8.4,6.8,0,parameter,user,0,LFI,5.7,7.1,0,parameter,admin,0,1,0
+SSRF,6.1,6.9,0,parameter,none,0,Weak Session Handling,4.3,6.4,0,cookie,admin,0,1,0
+Open Redirect,3.1,1.2,0,url,none,0,LFI,5.9,7.9,0,file,none,0,1,0
+SSRF,6.2,8.0,0,parameter,admin,0,File Upload,5.0,5.4,1,file,user,0,1,1
+File Upload,5.9,8.1,1,file,user,0,XSS,6.5,2.6,0,cookie,none,0,1,0
+CSRF,4.8,4.1,0,cookie,admin,0,Weak Session Handling,4.1,4.3,0,header,user,1,1,1
+SSRF,6.7,7.0,1,parameter,user,0,Open Redirect,4.8,3.4,0,url,user,0,0,0
+Weak Session Handling,4.7,4.5,0,cookie,user,1,SQLi,7.5,6.2,0,parameter,user,0,1,1
+SQLi,7.8,6.6,1,parameter,none,0,Open Redirect,4.0,2.9,0,parameter,user,0,0,0
+IDOR,6.0,6.8,1,url,none,0,LFI,7.9,5.9,0,file,admin,0,1,1
+SSRF,5.3,7.3,0,parameter,admin,0,File Upload,4.1,7.9,0,file,user,0,0,1
+SSRF,5.4,6.2,1,parameter,admin,0,Open Redirect,4.1,2.3,0,parameter,admin,0,0,0
+Weak Session Handling,5.4,5.1,0,cookie,none,1,XSS,7.6,3.1,0,parameter,admin,0,1,1
+File Upload,4.3,5.4,1,file,user,0,SSRF,6.4,7.7,0,parameter,user,0,1,1
+CSRF,6.5,5.2,0,header,user,0,Weak Session Handling,4.6,5.0,1,header,user,1,1,1
+XSS,7.6,4.0,0,parameter,admin,1,File Upload,4.5,7.2,0,file,user,0,1,1
+SSRF,7.2,8.5,0,url,user,1,XSS,5.9,2.8,0,parameter,admin,1,0,0
+File Upload,5.4,6.0,0,file,admin,0,SQLi,7.2,6.3,0,parameter,admin,1,1,1
+CSRF,4.9,3.7,1,header,admin,1,IDOR,6.2,5.8,1,url,none,0,1,1
+IDOR,6.5,4.4,1,url,admin,1,Weak Session Handling,4.1,4.0,0,header,admin,1,1,1
+SSRF,6.5,5.3,1,parameter,user,1,Open Redirect,3.7,1.9,0,parameter,admin,0,1,0
+Weak Session Handling,4.6,6.3,0,header,admin,1,File Upload,5.3,7.9,0,file,user,0,1,1
+CSRF,6.6,3.4,0,cookie,admin,0,Open Redirect,4.1,3.1,0,url,admin,1,1,1
+XSS,7.1,3.8,0,cookie,user,1,File Upload,6.9,7.1,0,file,none,0,0,0
+LFI,7.1,5.4,1,file,none,0,IDOR,7.0,5.5,1,url,admin,0,1,1
+CSRF,5.5,3.8,0,header,user,0,SSRF,6.0,5.0,0,parameter,admin,0,1,0
+CSRF,4.7,4.3,1,header,user,0,SSRF,6.0,7.3,0,url,user,0,0,1
+Open Redirect,3.4,3.6,0,url,user,0,XSS,7.8,2.4,0,parameter,user,1,1,1
+IDOR,6.2,4.9,0,parameter,user,0,XSS,7.8,2.0,0,parameter,admin,1,1,0
+File Upload,7.0,6.7,1,file,none,0,CSRF,6.2,3.3,0,header,none,0,0,0
+IDOR,6.6,4.0,0,url,user,0,CSRF,5.9,3.5,0,header,none,1,1,1
+SSRF,7.9,6.3,1,url,admin,1,File Upload,5.7,7.4,0,file,admin,0,1,1
+SQLi,6.9,6.2,0,parameter,user,0,SSRF,5.7,7.6,1,parameter,user,0,1,0
+SSRF,6.6,5.7,0,parameter,none,0,File Upload,4.0,5.9,0,file,admin,0,1,1
+SSRF,5.2,7.1,0,url,none,0,Weak Session Handling,4.5,4.6,0,header,user,1,0,0
+CSRF,6.1,5.2,0,cookie,none,1,LFI,6.3,6.4,0,file,admin,0,1,1
+IDOR,5.5,6.9,1,url,none,0,XSS,8.0,4.6,0,parameter,none,1,1,1
+LFI,6.5,6.5,1,parameter,user,0,CSRF,6.3,5.7,0,cookie,none,0,1,0
+XSS,5.2,3.1,0,parameter,none,1,SQLi,8.7,8.2,0,parameter,none,0,1,1
+CSRF,4.4,5.0,1,cookie,admin,0,File Upload,6.9,5.3,1,file,user,0,1,1
+SQLi,7.7,6.9,0,parameter,user,0,LFI,6.5,7.3,1,parameter,none,1,1,0
+File Upload,6.9,5.0,0,file,none,0,XSS,8.9,3.3,0,parameter,admin,1,1,1
+Weak Session Handling,5.1,5.1,0,cookie,admin,1,SSRF,5.4,8.3,1,parameter,user,0,1,0
+File Upload,6.1,7.9,1,file,none,0,SSRF,5.6,8.1,0,parameter,none,0,1,1
+Weak Session Handling,5.9,4.6,0,header,none,1,File Upload,6.4,6.2,0,file,none,0,1,1
+SQLi,7.2,6.1,0,parameter,none,0,File Upload,6.6,7.2,0,file,user,0,0,0
+XSS,5.5,4.5,0,parameter,admin,1,SQLi,8.8,6.2,0,parameter,admin,0,1,1
+File Upload,4.1,6.8,1,file,admin,0,CSRF,4.1,5.0,1,cookie,none,0,1,0
+SQLi,7.5,8.6,0,parameter,user,0,LFI,6.3,6.9,0,parameter,admin,0,1,0
+SSRF,6.4,8.1,0,url,user,0,File Upload,4.1,7.4,1,file,none,0,1,1
+SQLi,6.3,8.0,0,parameter,none,0,IDOR,7.9,5.2,0,parameter,none,0,1,0
+File Upload,6.1,6.4,0,file,admin,0,XSS,8.3,4.4,0,cookie,none,1,1,1
+SQLi,7.6,6.0,0,parameter,none,0,XSS,5.7,4.4,0,parameter,none,1,1,1
+CSRF,6.9,4.1,0,header,admin,1,File Upload,4.9,5.5,1,file,admin,0,1,0
+Weak Session Handling,3.7,5.8,0,header,admin,1,File Upload,4.4,7.9,0,file,admin,1,1,1
+SQLi,8.8,6.4,0,parameter,user,0,CSRF,4.5,5.7,1,header,user,1,1,0
+File Upload,6.4,7.9,1,file,admin,0,LFI,5.5,6.2,0,file,admin,0,0,0
+SQLi,7.4,8.4,1,parameter,user,1,IDOR,5.3,5.0,0,parameter,admin,1,0,0
+File Upload,6.1,6.7,0,file,none,0,Open Redirect,4.0,3.9,0,parameter,admin,0,1,1
+Weak Session Handling,3.5,5.1,0,header,admin,1,Open Redirect,4.4,1.3,0,parameter,none,0,1,1
+Open Redirect,5.7,1.8,0,parameter,none,0,Weak Session Handling,4.1,4.6,1,header,user,1,0,0
+IDOR,5.3,5.0,1,parameter,admin,1,CSRF,5.2,4.6,0,header,admin,0,1,1
+XSS,5.5,4.3,0,parameter,none,0,IDOR,5.4,5.3,0,url,none,0,1,0
+LFI,7.7,7.7,1,file,admin,0,File Upload,5.0,6.1,1,file,admin,0,1,1
+SSRF,5.4,7.4,0,parameter,none,0,IDOR,5.3,4.9,1,url,user,0,1,0
+Open Redirect,3.5,2.2,0,parameter,none,0,XSS,8.5,4.1,1,cookie,user,0,1,0
+LFI,5.8,6.5,0,parameter,none,0,Weak Session Handling,5.9,5.3,0,header,admin,1,1,1
+SQLi,8.2,8.3,0,parameter,admin,0,SSRF,5.2,7.8,0,parameter,none,0,0,0
+SQLi,7.4,8.8,0,parameter,user,0,XSS,7.0,3.9,0,parameter,none,1,1,1
+Open Redirect,4.0,3.5,0,url,user,1,File Upload,4.1,8.4,0,file,none,0,1,1
+SSRF,7.6,8.9,0,url,none,0,XSS,7.4,2.0,0,cookie,admin,0,1,0
+SSRF,6.4,5.9,0,url,admin,0,File Upload,5.5,7.6,0,file,admin,0,1,1
+CSRF,4.2,6.0,0,header,user,0,Open Redirect,5.9,3.0,0,url,none,0,0,0
+File Upload,6.2,7.6,0,file,user,0,IDOR,7.2,5.7,0,parameter,user,0,1,0
+Open Redirect,4.5,3.5,0,url,user,1,File Upload,4.4,6.0,0,file,admin,0,1,1
+SQLi,7.3,8.7,0,parameter,user,0,LFI,6.4,7.6,0,parameter,user,0,1,0
+SSRF,6.2,8.5,1,parameter,user,0,LFI,6.7,7.7,0,file,admin,0,1,1
+IDOR,6.9,4.0,1,parameter,admin,0,File Upload,5.5,8.1,1,file,admin,0,1,1
+XSS,7.1,4.2,0,cookie,admin,1,Weak Session Handling,5.0,5.9,0,header,user,1,1,1
+IDOR,7.5,4.9,1,url,user,0,CSRF,7.0,4.0,0,header,none,1,0,0
+XSS,5.9,5.0,0,parameter,admin,1,SQLi,6.4,8.1,0,parameter,admin,1,1,0
+XSS,7.6,2.1,0,cookie,user,1,CSRF,5.6,4.4,1,cookie,user,0,1,1
+IDOR,7.5,4.3,0,parameter,user,0,SSRF,5.3,5.8,1,url,admin,0,1,1
+IDOR,6.6,6.7,0,url,user,0,XSS,5.1,2.3,0,cookie,none,0,0,0
+CSRF,5.9,4.4,0,header,user,1,LFI,7.4,7.6,0,file,admin,0,1,1
+XSS,8.4,4.0,0,cookie,user,0,Weak Session Handling,3.8,6.2,0,header,none,1,1,1
+SSRF,7.4,7.6,0,parameter,none,0,Open Redirect,3.2,3.8,0,parameter,admin,0,1,0
+SSRF,6.8,8.5,0,parameter,user,0,File Upload,4.3,6.6,1,file,admin,0,1,1
+SQLi,7.6,8.1,0,parameter,admin,0,File Upload,5.4,7.7,0,file,admin,0,1,0
+IDOR,7.6,6.6,1,url,user,0,Open Redirect,5.9,1.2,0,parameter,user,0,1,0
+Open Redirect,5.6,2.3,0,parameter,admin,0,CSRF,4.3,4.2,0,cookie,none,0,0,0
+Weak Session Handling,5.0,5.4,0,cookie,none,0,SQLi,7.0,8.3,0,parameter,admin,0,1,1
+XSS,6.4,3.9,0,cookie,admin,1,File Upload,6.7,7.0,0,file,none,0,1,1
+SSRF,6.4,8.1,0,parameter,user,1,SQLi,7.9,8.0,1,parameter,user,0,0,0
+Open Redirect,4.6,1.1,0,parameter,admin,0,XSS,8.6,4.1,0,parameter,none,1,1,1
+Weak Session Handling,4.3,5.8,0,cookie,user,1,SSRF,6.0,6.2,0,parameter,user,0,0,0
+Weak Session Handling,5.1,6.8,0,cookie,none,1,File Upload,4.9,6.4,0,file,admin,0,1,1
+File Upload,5.7,8.8,0,file,user,0,Open Redirect,4.6,1.1,0,url,none,0,0,0
+LFI,7.5,7.1,0,parameter,user,0,IDOR,5.3,6.6,0,parameter,admin,0,1,1
+LFI,7.8,6.2,0,file,admin,1,XSS,8.0,2.6,0,cookie,none,0,1,1
+Weak Session Handling,5.3,6.9,0,cookie,admin,1,SQLi,8.9,8.2,1,parameter,user,1,1,1
+LFI,6.0,7.1,1,parameter,user,0,XSS,8.1,3.9,0,cookie,user,0,1,0
+File Upload,6.9,7.1,0,file,user,0,SQLi,7.2,7.0,0,parameter,user,0,1,0
+Weak Session Handling,6.0,6.5,0,cookie,none,1,Open Redirect,4.3,3.7,0,url,none,0,1,1
+CSRF,4.8,5.2,1,header,admin,0,SSRF,6.3,5.2,0,parameter,user,0,0,0
+Weak Session Handling,4.9,4.6,0,cookie,admin,1,XSS,5.4,3.6,0,cookie,admin,0,1,1
+XSS,7.9,2.1,1,parameter,user,1,Open Redirect,4.7,1.7,0,parameter,user,0,1,0
+CSRF,5.9,4.9,0,cookie,admin,0,XSS,6.4,3.5,0,cookie,admin,1,0,0
+SSRF,6.4,7.1,1,url,admin,0,XSS,7.5,2.9,0,cookie,none,1,1,1
+XSS,7.1,4.8,0,cookie,none,1,SSRF,6.9,7.1,1,parameter,admin,0,1,1
+XSS,7.6,2.2,0,cookie,none,1,Open Redirect,4.7,3.9,0,url,none,0,1,1
+Open Redirect,4.0,3.0,0,url,admin,0,Weak Session Handling,5.4,6.9,0,header,none,1,1,1
+LFI,5.4,7.2,0,file,user,0,File Upload,4.9,7.2,1,file,user,0,1,1
+LFI,7.2,7.7,0,parameter,admin,0,CSRF,6.3,3.6,1,header,admin,0,1,0
+IDOR,6.2,6.7,1,url,none,0,File Upload,5.5,6.6,0,file,admin,0,0,0
+IDOR,6.7,5.7,0,parameter,admin,0,Weak Session Handling,5.8,4.1,0,cookie,none,1,1,1
+Weak Session Handling,4.2,6.8,0,cookie,admin,1,File Upload,6.1,7.1,0,file,admin,0,1,1
+File Upload,5.5,6.5,0,file,user,0,CSRF,5.0,5.4,0,cookie,admin,0,1,0
+Weak Session Handling,3.6,4.6,0,cookie,admin,1,LFI,7.4,7.2,0,file,user,0,1,1
+XSS,5.2,3.7,0,parameter,admin,1,SQLi,6.5,8.8,0,parameter,admin,0,1,1
+LFI,5.6,6.8,0,file,none,0,CSRF,5.2,3.4,0,cookie,admin,0,1,0
+File Upload,5.8,5.3,1,file,none,1,Open Redirect,4.6,3.7,0,url,admin,1,1,0
+XSS,5.4,4.0,0,parameter,admin,1,CSRF,5.6,4.1,1,header,none,0,1,1
+File Upload,5.3,6.0,0,file,user,0,CSRF,5.6,3.8,1,cookie,admin,0,1,0
+SQLi,7.2,6.3,0,parameter,user,0,File Upload,5.3,6.5,1,file,none,0,0,0
+File Upload,4.8,6.2,1,file,admin,0,Open Redirect,5.6,1.4,0,url,none,0,1,0
+Weak Session Handling,3.5,6.9,1,cookie,none,1,XSS,7.4,2.3,0,cookie,none,1,1,1
+SSRF,7.1,7.4,0,parameter,admin,0,LFI,5.0,7.6,0,file,none,1,1,1
+SQLi,8.0,7.1,0,parameter,none,0,IDOR,7.3,5.1,1,parameter,admin,1,1,1
+Weak Session Handling,5.2,5.7,0,header,user,1,LFI,7.9,6.4,0,parameter,user,0,1,1
+Weak Session Handling,4.0,4.4,0,header,admin,0,LFI,6.7,7.1,0,file,none,0,0,0
+Open Redirect,4.4,1.8,0,url,admin,0,XSS,8.2,3.2,0,parameter,admin,0,1,0
+File Upload,5.7,5.7,1,file,admin,0,CSRF,6.8,5.0,0,header,admin,1,1,0
+SQLi,6.6,6.7,0,parameter,none,1,Weak Session Handling,3.2,6.9,0,cookie,admin,0,0,0
+File Upload,6.7,8.5,0,file,user,0,Open Redirect,5.3,2.5,0,url,none,0,1,0
+XSS,6.6,4.1,0,parameter,admin,1,File Upload,4.9,5.0,0,file,admin,0,1,1
+IDOR,5.7,5.4,0,url,none,0,LFI,5.6,7.1,0,file,user,0,1,0
+SQLi,8.2,8.4,0,parameter,none,1,CSRF,6.9,3.4,0,cookie,user,0,0,0
+Weak Session Handling,5.4,4.9,0,cookie,user,1,File Upload,4.5,5.9,1,file,user,0,1,0
+Weak Session Handling,4.0,5.2,0,cookie,admin,1,LFI,6.9,5.5,0,file,user,0,1,1
+CSRF,5.8,4.4,0,cookie,admin,0,SSRF,6.0,7.5,0,parameter,none,0,1,0
+LFI,6.8,6.2,0,file,admin,0,Weak Session Handling,5.9,5.2,0,cookie,none,1,1,1
+CSRF,4.5,3.3,1,header,admin,1,SQLi,8.3,7.6,0,parameter,user,0,1,1
+SSRF,5.7,8.0,0,parameter,none,0,LFI,5.5,5.1,0,file,user,0,0,0
+Weak Session Handling,3.4,6.8,0,header,admin,1,Open Redirect,5.6,2.3,0,parameter,user,0,1,1
+LFI,6.2,5.5,1,parameter,user,0,File Upload,5.6,7.8,1,file,user,1,1,1
+SQLi,7.6,6.6,0,parameter,user,1,XSS,7.9,3.9,0,parameter,user,1,1,1
+LFI,6.9,6.6,0,parameter,none,0,Weak Session Handling,3.9,5.9,0,header,admin,1,1,0
+XSS,5.7,2.3,0,cookie,admin,1,Weak Session Handling,3.3,4.0,0,header,user,1,1,1
+XSS,5.3,4.3,0,cookie,user,1,File Upload,5.4,5.8,0,file,none,0,0,0
+Open Redirect,5.2,1.1,0,url,admin,0,SQLi,6.6,7.2,0,parameter,none,0,1,1
+Weak Session Handling,3.8,5.9,0,cookie,admin,1,CSRF,4.3,4.9,0,cookie,user,0,1,1
+XSS,7.8,2.5,0,parameter,none,1,Open Redirect,5.1,2.0,0,url,none,0,1,1
+CSRF,5.5,4.0,0,header,user,0,IDOR,5.1,5.1,0,url,none,0,1,0
+Open Redirect,4.7,2.6,0,parameter,user,0,SQLi,7.8,8.6,1,parameter,user,1,1,0
+XSS,7.9,4.6,0,cookie,admin,1,SSRF,7.2,7.6,0,url,none,0,1,1
+LFI,6.2,6.0,1,parameter,none,0,File Upload,4.4,8.5,1,file,none,0,1,1
+Open Redirect,3.1,1.7,0,url,none,0,LFI,7.8,7.5,0,parameter,user,0,0,0
+File Upload,6.5,6.1,1,file,user,0,XSS,5.9,3.6,0,parameter,admin,1,1,1
+IDOR,7.2,6.3,1,url,admin,0,SSRF,7.6,5.7,1,url,admin,0,1,1
+Open Redirect,5.7,2.7,0,parameter,user,0,File Upload,5.3,7.9,0,file,user,0,0,0
+Open Redirect,5.9,1.0,1,parameter,admin,1,Weak Session Handling,3.4,6.7,1,cookie,none,0,1,0
+LFI,5.3,6.4,1,file,user,0,IDOR,5.7,4.8,1,url,admin,0,1,1
+Open Redirect,4.5,3.7,0,url,admin,0,IDOR,5.1,6.4,1,parameter,user,0,0,0
+CSRF,6.2,5.5,0,header,none,0,SQLi,6.1,7.6,1,parameter,none,1,1,0
+Open Redirect,3.7,1.9,0,url,user,1,CSRF,5.7,3.1,0,cookie,user,0,0,0
+IDOR,6.7,5.5,0,parameter,admin,0,Open Redirect,5.2,1.7,1,parameter,user,0,1,1
+SSRF,6.1,5.8,0,parameter,user,0,Weak Session Handling,4.0,6.5,0,cookie,user,1,0,0
+File Upload,6.3,8.4,1,file,none,0,IDOR,7.8,6.6,0,parameter,user,0,1,0
+XSS,5.8,3.6,0,cookie,admin,1,File Upload,6.2,5.6,0,file,user,0,1,0
+IDOR,5.9,6.4,0,parameter,user,0,XSS,5.0,3.2,0,cookie,none,1,0,0
+SQLi,7.5,8.1,0,parameter,admin,0,SSRF,5.6,7.0,0,parameter,none,0,1,1
+SSRF,5.1,7.7,0,url,none,0,IDOR,7.9,4.8,1,url,user,0,0,1
+Weak Session Handling,3.7,5.0,0,cookie,none,1,LFI,6.6,7.0,0,parameter,user,0,1,1
+File Upload,5.6,5.8,1,file,none,0,Open Redirect,5.1,2.6,0,url,admin,0,0,0
+Weak Session Handling,3.6,6.5,0,cookie,user,0,CSRF,5.2,4.2,0,header,none,0,1,1
+LFI,6.8,5.7,1,parameter,admin,0,SQLi,6.4,8.5,0,parameter,none,0,1,1
+SQLi,6.1,8.3,1,parameter,user,1,Weak Session Handling,5.0,4.6,0,cookie,user,0,1,0
+Open Redirect,4.3,3.3,0,parameter,admin,0,SQLi,7.8,8.2,0,parameter,admin,1,1,1
+SQLi,9.0,6.1,0,parameter,none,1,SSRF,6.2,6.2,0,url,none,0,1,0
+Weak Session Handling,4.4,5.9,1,cookie,none,1,IDOR,7.8,6.1,1,url,user,0,1,0
+SQLi,6.3,7.0,0,parameter,admin,0,Open Redirect,3.3,3.1,0,url,admin,0,1,1
+IDOR,6.7,4.1,1,url,admin,0,SSRF,7.6,5.6,1,parameter,user,0,1,1
+LFI,5.4,5.4,0,file,none,0,IDOR,7.6,5.6,1,url,none,0,1,0
+Open Redirect,4.8,1.0,0,parameter,admin,0,CSRF,6.5,3.6,1,cookie,admin,0,1,1
+LFI,7.8,5.1,0,parameter,none,0,File Upload,5.8,7.8,0,file,user,0,1,0
+LFI,6.1,6.1,1,file,admin,1,File Upload,5.4,5.5,0,file,admin,0,1,1
+XSS,7.3,4.9,0,parameter,user,0,CSRF,5.8,5.4,0,header,admin,0,1,0
+File Upload,5.8,7.0,0,file,user,0,IDOR,7.7,4.7,1,parameter,none,0,1,0
+SQLi,7.2,7.0,0,parameter,none,0,SSRF,7.1,6.0,1,url,admin,0,0,0
+File Upload,5.2,7.3,0,file,none,0,Weak Session Handling,4.0,6.0,0,cookie,admin,1,1,1
+Weak Session Handling,4.4,6.4,0,cookie,admin,1,File Upload,6.2,6.3,0,file,admin,0,0,0
+File Upload,6.9,6.1,1,file,admin,0,CSRF,4.5,4.8,1,cookie,user,0,1,1
+SSRF,6.5,6.0,0,url,none,0,CSRF,4.5,4.1,1,cookie,none,0,1,0
+Weak Session Handling,3.6,6.8,0,header,user,1,IDOR,7.6,6.5,0,parameter,none,0,1,1
+Weak Session Handling,3.0,6.8,0,cookie,user,1,CSRF,4.1,4.6,0,header,none,0,1,1
+File Upload,4.6,6.1,1,file,admin,0,SQLi,6.4,6.8,1,parameter,none,0,1,1
+LFI,5.5,5.9,0,file,none,0,SQLi,7.4,8.0,1,parameter,none,0,1,0
+Open Redirect,3.9,3.5,0,url,user,0,File Upload,4.3,8.2,0,file,user,0,1,0
+Open Redirect,5.8,1.4,0,parameter,user,0,SQLi,8.1,8.0,0,parameter,user,0,1,0
+Open Redirect,5.5,1.8,0,url,admin,1,Weak Session Handling,5.5,6.4,0,cookie,user,1,1,1
+SQLi,8.9,7.2,0,parameter,user,0,IDOR,6.0,6.1,1,parameter,admin,0,1,1
+Open Redirect,4.7,3.5,0,parameter,none,0,File Upload,6.1,7.4,0,file,user,0,1,0
+IDOR,7.3,6.0,1,url,user,0,XSS,6.8,2.6,0,cookie,admin,0,1,1
+SSRF,8.0,7.3,0,url,none,0,File Upload,4.2,8.6,0,file,admin,0,0,0
+LFI,5.7,7.1,0,file,admin,0,XSS,6.5,3.6,0,cookie,none,1,1,1
+SSRF,5.9,8.5,1,parameter,none,0,IDOR,5.4,6.7,0,parameter,none,0,0,0
+SSRF,6.4,6.7,0,url,user,0,IDOR,6.3,4.0,1,parameter,admin,0,1,1
+File Upload,6.9,7.3,0,file,admin,0,XSS,7.8,2.4,0,cookie,user,1,1,1
+SQLi,7.9,8.0,0,parameter,admin,1,Open Redirect,4.0,3.3,0,parameter,admin,0,1,1
+LFI,5.5,7.1,0,file,admin,0,Weak Session Handling,3.8,5.9,0,cookie,admin,0,0,0
+LFI,5.2,6.5,0,file,user,0,Open Redirect,3.8,3.6,1,url,admin,0,1,0
+Open Redirect,5.4,1.8,0,parameter,none,0,File Upload,6.6,6.4,1,file,admin,0,1,0
+SSRF,5.7,6.8,0,parameter,admin,0,Weak Session Handling,4.0,5.9,0,cookie,none,1,1,1
+Weak Session Handling,4.1,6.1,0,cookie,admin,0,SQLi,6.0,8.8,0,parameter,admin,0,1,1
+File Upload,5.8,7.6,1,file,user,0,SSRF,5.8,7.3,0,parameter,admin,0,0,0
+IDOR,6.6,6.0,0,parameter,user,1,File Upload,4.3,6.8,1,file,user,0,1,0
+SQLi,8.1,6.4,0,parameter,user,0,CSRF,6.7,4.7,0,cookie,admin,1,1,1
+CSRF,6.8,3.8,0,header,user,1,Open Redirect,3.2,3.3,0,parameter,none,0,0,0
+CSRF,6.9,3.6,0,header,none,1,Open Redirect,5.3,1.7,0,parameter,admin,0,1,1
+LFI,5.1,6.5,0,parameter,none,0,Open Redirect,3.8,3.1,0,url,admin,0,0,0
+SSRF,6.6,5.0,0,url,none,0,CSRF,6.8,4.1,0,header,none,0,0,0
+Weak Session Handling,3.2,5.4,0,cookie,none,1,File Upload,6.9,7.6,1,file,none,0,1,0
+Open Redirect,3.4,1.6,0,url,user,0,SQLi,8.4,7.9,0,parameter,none,1,1,1
+XSS,5.5,4.4,0,cookie,admin,0,SSRF,6.6,8.0,1,parameter,none,0,1,1
+XSS,7.8,2.4,0,parameter,user,0,SQLi,6.3,7.8,0,parameter,none,1,1,1
+CSRF,5.3,5.4,0,header,user,1,SQLi,8.1,7.6,0,parameter,none,0,1,1
+IDOR,5.5,5.1,1,parameter,admin,1,SSRF,5.3,8.4,0,parameter,none,0,1,0
+CSRF,5.2,5.4,0,cookie,none,1,LFI,5.8,6.4,0,parameter,admin,0,1,1
+CSRF,5.0,3.0,1,cookie,admin,0,LFI,6.9,7.6,0,parameter,user,0,1,0
+SQLi,8.4,8.1,0,parameter,user,1,CSRF,6.0,3.1,0,header,none,0,1,1
+Open Redirect,3.3,1.2,0,url,none,0,XSS,5.5,4.7,0,cookie,user,1,1,1
+CSRF,4.7,3.7,0,cookie,user,0,File Upload,4.2,7.3,1,file,none,0,1,0
+File Upload,5.4,5.8,1,file,none,0,IDOR,5.1,5.7,1,parameter,user,0,1,0
+LFI,7.4,6.9,0,parameter,admin,0,IDOR,7.6,4.3,0,url,none,0,0,0
+SSRF,5.7,6.7,1,parameter,admin,0,SQLi,7.3,6.1,0,parameter,user,0,1,1
+CSRF,5.5,3.2,0,header,none,1,Open Redirect,3.9,2.9,1,parameter,admin,0,1,0
+XSS,6.9,2.4,0,parameter,user,1,Open Redirect,5.1,1.0,0,parameter,admin,0,1,1
+LFI,7.4,5.2,0,parameter,admin,0,SQLi,8.0,8.7,1,parameter,user,0,1,1
+Weak Session Handling,4.7,6.3,0,header,none,1,CSRF,5.9,5.2,0,cookie,admin,0,1,1
+Weak Session Handling,3.8,4.2,0,header,admin,1,SSRF,5.4,7.8,0,url,user,0,0,0
+CSRF,6.7,4.4,1,cookie,user,0,SQLi,6.2,6.5,1,parameter,user,1,1,0
+XSS,6.7,4.0,0,cookie,user,1,LFI,7.2,5.1,1,parameter,none,0,1,1
+File Upload,5.5,7.7,0,file,user,0,Weak Session Handling,3.4,6.4,0,header,none,1,0,0
+XSS,6.4,3.4,0,parameter,admin,1,IDOR,5.5,4.5,0,parameter,none,0,1,1
+IDOR,5.8,4.6,1,parameter,admin,0,Open Redirect,4.0,2.1,0,url,admin,0,0,0
+Open Redirect,5.8,3.8,0,parameter,admin,0,IDOR,6.4,4.9,0,parameter,admin,0,0,0
+CSRF,6.7,3.4,0,header,none,0,Open Redirect,5.5,2.3,1,url,admin,0,1,0
+LFI,5.1,6.6,0,parameter,admin,0,SQLi,7.5,7.8,0,parameter,admin,0,1,1
+File Upload,5.1,6.1,1,file,admin,0,SSRF,7.2,6.8,0,url,user,0,1,1
+SSRF,7.5,7.4,1,url,user,0,IDOR,6.6,5.0,0,url,none,1,1,0
+IDOR,7.1,6.3,1,parameter,user,0,Open Redirect,4.5,3.5,0,parameter,user,0,1,1
+XSS,6.1,4.9,0,cookie,none,1,IDOR,7.7,5.3,1,parameter,none,0,1,1
+CSRF,5.7,4.7,0,header,admin,0,File Upload,5.1,7.9,1,file,none,0,1,0
+IDOR,5.5,4.8,1,url,none,0,File Upload,5.6,8.7,0,file,none,0,1,0
+File Upload,4.8,7.8,1,file,none,1,LFI,6.6,6.1,0,file,none,0,1,1
+SQLi,7.3,8.7,1,parameter,none,0,CSRF,4.9,4.1,0,header,none,0,1,0
+SQLi,8.6,6.4,0,parameter,none,1,IDOR,5.2,6.1,0,parameter,none,0,0,1
+CSRF,6.4,4.5,1,cookie,user,1,XSS,6.2,2.0,1,parameter,admin,1,0,0
+File Upload,4.3,8.4,0,file,user,0,XSS,7.0,4.2,0,parameter,none,0,0,0
