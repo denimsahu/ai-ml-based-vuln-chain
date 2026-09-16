@@ -1,0 +1,13 @@
+# ML Engine
+pandas
+scikit-learn
+joblib
+networkx
+xgboost
+requests
+python-dotenv
+
+# Django Backend
+django
+djangorestframework
+django-cors-headers
