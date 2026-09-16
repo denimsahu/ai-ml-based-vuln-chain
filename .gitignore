@@ -1,34 +1,68 @@
-# Environments and API keys
+# ==============================================================================
+# Root .gitignore — AI/ML + Django + Flutter Monorepo
+# ==============================================================================
+
+# ---- Environments and API keys ----
 .env
 *.env
 .env.*
 !.env.example
-nvd_api_key.txt
 
-# Python bytecode and cache
+# ---- Python bytecode and cache ----
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 
-# Distribution / packaging
+# ---- Python distribution / packaging ----
 build/
 dist/
 *.egg-info/
 *.egg
 
-# Virtual environments
+# ---- Python virtual environments ----
 venv/
 env/
 ENV/
 .venv/
 
-# IDE and Editor files
+# ---- IDE and Editor files ----
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# OS generated files
+# ---- OS generated files ----
 .DS_Store
 Thumbs.db
+
+# ==============================================================================
+# Django (backend/)
+# ==============================================================================
+backend/db.sqlite3
+backend/*.log
+backend/staticfiles/
+backend/media/
+
+# ==============================================================================
+# Flutter (frontend/)
+# ==============================================================================
+frontend/.dart_tool/
+frontend/.packages
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.metadata
+frontend/pubspec.lock
+# Platform-specific generated dirs
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/build/
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/Flutter.framework
+frontend/ios/Flutter/Flutter.podspec
+frontend/macos/Flutter/ephemeral/
+frontend/windows/flutter/ephemeral/
+frontend/linux/flutter/ephemeral/
+frontend/web/flutter_service_worker.js
