@@ -1,6 +1,6 @@
 # PROJECT HANDOFF — ML-Based Vulnerability Chaining for Web App Pentesting
 
-> **Last updated:** 2026-08-31  
+> **Last updated:** 2026-10-06  
 > **Purpose:** project status, design decisions, API contract and how to run everything.
 
 ---
@@ -8,50 +8,67 @@
 ## 1. Project Overview
 
 **Full title:** AI and ML-Based Vulnerability Chaining for Web Application Penetration Testing  
-**Degree:** MCA Semester 4  
-**Timeline:** ~1 month remaining as of 2026-08-31  
+**Degree:** MCA Semester 4 capstone, JAIN (Deemed-to-be University), Bengaluru  
+**Status (2026-10-06):** ML engine, Django REST backend and Flutter frontend are all **complete**. Remaining work is integration testing with realistic inputs (Step 4) and the final report (Step 5).  
 
 **Core idea:**
 1. Accept a list of identified web vulnerabilities (each described by CVSS v3.1 sub-metrics).
 2. Use a trained ML model to predict which pairs are chainable.
 3. Use a rule-based graph engine (NetworkX) to build complete multi-step attack paths.
 
-**Tech stack:** Python · scikit-learn · NetworkX · Django · Django REST Framework · Flutter
+**Tech stack:** Python · scikit-learn · XGBoost · NetworkX · Django · Django REST Framework · Flutter
 
 ---
 
-## 2. Folder Structure
+## 2. Folder Structure (monorepo)
 
 ```
-ML based Vuln Chain\                          ← repo root
-├── PROJECT_HANDOFF.md                        ← this file
-├── MCA Project Synopsis.pdf
-├── ML based Vuln Chain V1\                   ← COMPLETE BASELINE — DO NOT TOUCH
-│   ├── generate_dataset.py
-│   ├── train_model.py
-│   ├── predict.py
-│   ├── build_attack_graph.py
-│   ├── data/
-│   │   └── vuln_pairs_dataset.csv            (400 rows)
-│   └── models/
-│       ├── best_model.joblib
-│       └── feature_columns.joblib
-└── ML Based Vuln Chain V2\                   ← PRIMARY — ML LAYER COMPLETE, DO NOT TOUCH
-    ├── fetch_nvd_data.py
-    ├── is_chainable_v2.py
-    ├── generate_dataset_v2.py
-    ├── train_model_v2.py
-    ├── predict.py
-    ├── build_attack_graph.py
-    ├── data/
-    │   ├── nvd_real_cvss_data.csv            (1350 rows — real NVD data, 150/type, all validated)
-    │   └── vuln_pairs_dataset_v2.csv         (2000 rows, seed=42, 44.4% chainable)
-    └── models/
-        ├── decision_tree_v2.joblib
-        ├── random_forest_v2.joblib
-        ├── logistic_regression_v2.joblib
-        ├── best_model_v2.joblib              ← Random Forest — production model
-        └── feature_columns_v2.joblib
+ML based Vuln Chain/                          ← repo root (origin: github.com/denimsahu/ai-ml-based-vuln-chain)
+├── README.md                                 ← architecture overview + quick start
+├── requirements.txt                          ← the ONLY Python dependency list (ML + Django)
+├── pyrightconfig.json                        ← adds ml_engine/v2_production to IDE import paths
+├── venv/                                     ← Python 3.14 virtualenv, gitignored
+├── docs/
+│   ├── MCA Project Synopsis.pdf              ← original Semester 2 "Project-I" proposal (Sept 2025)
+│   ├── PROJECT_HANDOFF.md                    ← this file
+│   └── TECHNICAL_DEEP_DIVE.md
+├── ml_engine/
+│   ├── README.md
+│   ├── .env.example                          ← NVD API key template (.env itself is gitignored)
+│   ├── v1_baseline/                          ← COMPLETE BASELINE — DO NOT TOUCH
+│   │   ├── generate_dataset.py
+│   │   ├── train_model.py
+│   │   ├── predict.py
+│   │   ├── build_attack_graph.py
+│   │   ├── data/vuln_pairs_dataset.csv       (400 rows)
+│   │   └── models/best_model.joblib, feature_columns.joblib
+│   └── v2_production/                        ← PRIMARY — ML LAYER COMPLETE, DO NOT TOUCH
+│       ├── fetch_nvd_data.py
+│       ├── is_chainable_v2.py
+│       ├── generate_dataset_v2.py
+│       ├── train_model_v2.py
+│       ├── predict.py                        ← imported by the Django backend
+│       ├── build_attack_graph.py             ← imported by the Django backend
+│       ├── data/
+│       │   ├── nvd_real_cvss_data.csv        (1350 rows — real NVD data, 150/type, all validated)
+│       │   └── vuln_pairs_dataset_v2.csv     (2000 rows, seed=42, 44.4% chainable)
+│       └── models/
+│           ├── best_model_v2.joblib          ← XGBoost — production model
+│           ├── xgboost_v2.joblib             (same artifact as best_model_v2)
+│           ├── random_forest_v2.joblib
+│           ├── decision_tree_v2.joblib
+│           ├── logistic_regression_v2.joblib
+│           └── feature_columns_v2.joblib     (53 columns)
+├── backend/                                  ← Django REST API — COMPLETE (18/18 tests pass)
+│   ├── manage.py
+│   ├── config/settings.py, urls.py
+│   └── api/ml_service.py, serializers.py, views.py, urls.py, apps.py, tests.py
+└── frontend/                                 ← Flutter app — COMPLETE (clean architecture + BLoC)
+    ├── pubspec.yaml
+    └── lib/
+        ├── main.dart
+        ├── core/        (api, constants, di, error, router, theme, widgets)
+        └── features/    (vulnerability, pair_analysis, attack_graph)
 ```
 
 ---
@@ -103,7 +120,7 @@ All values are hand-sampled — **not from real data**.
 - `WINDOW_DAYS = 119` — **fixed, do not change**
 - 150 CVEs × 9 vulnerability types = **1350 rows** → `nvd_real_cvss_data.csv`
 - Columns: `cve_id`, `vuln_type`, `attack_vector`, `attack_complexity`, `privileges_required`, `user_interaction`, `scope`, `confidentiality`, `integrity`, `availability`
-- Data is validated and clean.
+- Data is validated and clean. Does **not** need to be re-run.
 
 **Cross-tab findings (use in report):**
 - XSS: 75% `scope = CHANGED`
@@ -184,7 +201,7 @@ A bugged `>=` version existed in an earlier session. It was identified and fixed
 
 ### 4.6 Model Training (`train_model_v2.py`)
 
-**Two-step encoding (critical — must be replicated exactly in Django):**
+**Two-step encoding (critical — the Django backend reproduces it exactly because it imports `predict.py` directly):**
 1. Ordinal fields (`attack_vector`, `privileges_required`, `confidentiality`, `integrity`, `availability`) are mapped through rank dicts **first**.
 2. `pd.get_dummies()` is applied **only** to genuinely categorical fields: `type`, `attack_complexity`, `user_interaction`, `scope`, `input_type`.
 
@@ -193,15 +210,16 @@ Result: **53 feature columns**.
 Models trained: Decision Tree, Random Forest, Logistic Regression, and **XGBoost**.  
 **Winner: XGBoost** (F1 = 0.869, ROC-AUC = 0.929).
 
-**Official confirmed metrics** (4-model benchmark suite on 2,000 rows):
-- **XGBoost (Top Performer):** F1 = **0.869** | ROC-AUC = **0.929** | Accuracy = **0.885** | Precision = **0.879** | Recall = **0.859**
+**Official confirmed metrics** (4-model benchmark suite on 2,000 rows, scikit-learn 1.9, Aug 31 2026):
+- **XGBoost (Selected Best Model):** F1 = **0.869** | ROC-AUC = **0.929** | Accuracy = **0.885** | Precision = **0.879** | Recall = **0.859**
 - **Random Forest:** F1 = **0.816** | ROC-AUC = **0.905** | Accuracy = **0.840** | Precision = **0.830** | Recall = **0.802**
 - **Decision Tree:** F1 = 0.802 | ROC-AUC = 0.823 | Accuracy = 0.825 | Precision = 0.802 | Recall = 0.802
 - **Logistic Regression:** F1 = 0.736 | ROC-AUC = 0.842 | Accuracy = 0.772 | Precision = 0.756 | Recall = 0.718
+- Top feature (XGBoost): `same_target` (0.139), followed by `SQLi` and `IDOR` type indicators and `privileges_required`.
 
 **Why XGBoost won:** Sequential gradient boosting corrects edge-case misclassifications (such as no-credential SQLi false positives) and simultaneously boosts Recall (85.9%) and Precision (87.9%).
 
-`best_model_v2.joblib` is saved as the XGBoost model artifact.
+`best_model_v2.joblib` is the XGBoost model artifact (`xgboost_v2.joblib` is the same object).
 
 V2 correctly outperforms V1 across all architectures. **Do not lead with the F1 delta as the primary quality argument** — it's mechanically circular (the model has direct access to its own rules' variables). Use the arguments in Section 6 instead.
 
@@ -217,6 +235,7 @@ V2 correctly outperforms V1 across all architectures. **Do not lead with the F1 
 - `MAX_HOPS = 4`
 - `LAMBDA_DECAY = 0.85`
 - `normalized_impact` derived from CIA triad mean (there is no single `cvss_impact` field in V2).
+- Path enumeration uses `nx.all_simple_paths` (DFS). The synopsis also mentioned Dijkstra; it was not needed because every simple path is enumerated and scored anyway. Say so in the report.
 - Dual output: `top_paths_by_score()` + `longest_paths()` — both needed because decay penalizes long chains, but long chains are the actual point of attack graph analysis.
 
 ---
@@ -227,11 +246,13 @@ V2 correctly outperforms V1 across all architectures. **Do not lead with the F1 
 |---|---|---|
 | 1 | Rule 3 uses `<=` | Correct. See Section 4.4. Do not change. |
 | 2 | Same-type pairs allowed | Each instance independently samples real NVD properties. Real scenario: public XSS (PR=NONE) → authenticated XSS (PR=LOW) → IDOR. Forcing different types would delete legitimate attack chains. |
-| 3 | No tiered levels system | V2 user inputs all 9 raw CVSS sub-metric fields directly. No 3-tier dropdown abstraction. No CVSS score calculation. No `cvss_calculator.dart`. Build the UI around what the model needs. |
+| 3 | No tiered levels system | V2 user inputs all 9 raw CVSS sub-metric fields directly. No 3-tier dropdown abstraction. No CVSS score calculation. No `cvss_calculator.dart`. The UI is built around what the model needs. |
 | 4 | V2 is the primary submission | V1 is documented baseline only. |
 | 5 | Label balance is 44.4% | The 48.4% figure is stale. Current correct number is 44.4%. |
 | 6 | Primary quality argument is not F1 delta | Lead with: (a) NVD-grounded per-type distributions, (b) rules map to CVSS v3.1 spec, (c) 11.2% relabeling on 5000 pairs vs. coarse type-only baseline. |
-| 7 | Django API is stateless | POST `/api/predict-pair/` and POST `/api/build-attack-graph/`. Both receive raw V2 sub-metric fields. Vulnerability IDs generated client-side. |
+| 7 | Django API is stateless | `GET /api/health/`, `POST /api/predict-pair/`, `POST /api/build-attack-graph/`. Both POST endpoints receive raw V2 sub-metric fields. Vulnerability IDs are generated client-side (UUID v4). No database is used for inference. |
+| 8 | Backend imports the ML modules directly | `backend/api/ml_service.py` puts `ml_engine/v2_production` on `sys.path` and imports `predict.py` / `build_attack_graph.py`. One source of truth for encoding; no copied logic, no subprocess. |
+| 9 | Frontend state lives on the device | Vulnerability inventory and the `same_target` flag persist via `shared_preferences`. Nothing is stored server-side. |
 
 ---
 
@@ -239,30 +260,31 @@ V2 correctly outperforms V1 across all architectures. **Do not lead with the F1 
 
 - **NVD cross-tabs match security intuition:** XSS scope behaviour, CSRF interaction requirement, SSRF trust boundary crossing — all align with expected real-world distributions.
 - **11.2% relabeling on 5000 pairs:** V2 is stricter than a type-pair-only baseline on 5.7% of pairs, looser on 5.5%. Overall positive rate barely changes (40.5% → 40.3%). This proves that the CVSS sub-metric granularity is doing real discriminative work — not just shifting the label balance.
-- **`same_target` feature importance: 0.182** — top feature in V2 RF model. Confirms the hard gate is structurally sound and not a no-op.
+- **`same_target` feature importance: 0.139 (XGBoost) / 0.149 (RF)** — top feature in both. Confirms the hard gate is structurally sound and not a no-op.
 - **Rule 6 inputs (mid-tier ≈ 0.03–0.04)** — not disproportionately dominant. Rule 6 is justified as-is.
 
 ---
 
-## 7. Next Steps (In Order)
+## 7. Work Completed & Next Steps
 
-### Step 1 — ~~Refresh Official Metrics~~ DONE
-All 4 models trained on scikit-learn 1.9.0 (Aug 31, 2026). **Official final metrics:**
-- **XGBoost (Selected Best Model):** F1 = **0.869** | ROC-AUC = **0.929** | Accuracy = **0.885** | Precision = **0.879** | Recall = **0.859**
-- **Random Forest:** F1 = 0.816 | ROC-AUC = 0.905 | Accuracy = 0.840 | Precision = 0.830 | Recall = 0.802
-- **Decision Tree:** F1 = 0.802 | ROC-AUC = 0.823 | Accuracy = 0.825
-- **Logistic Regression:** F1 = 0.736 | ROC-AUC = 0.842 | Accuracy = 0.772
-- Top feature (XGBoost): `same_target` (0.139), followed by `SQLi` and `IDOR` type indicators and `privileges_required`.
+### Step 1 — Refresh Official Metrics — ✅ DONE
+All 4 models retrained on scikit-learn 1.9 (Aug 31, 2026). The numbers in Section 4.6 are the official ones for the report.
 
-These are the numbers to put in the report. `best_model_v2.joblib` holds the trained XGBoost model.
+### Step 2 — Django Backend — ✅ DONE
 
----
+Lives in `backend/` (Django 6.1, DRF 3.18, django-cors-headers). Settings are dev-only: `DEBUG=True`, `ALLOWED_HOSTS=['*']`, `CORS_ALLOW_ALL_ORIGINS=True`.
 
-### Step 2 — Django Backend
+- `api/ml_service.py` — loads `best_model_v2.joblib` + `feature_columns_v2.joblib` **once at import**; `api/apps.py` `ready()` triggers that import at startup and logs whether the model loaded.
+- `api/serializers.py` — validates all 11 fields as choice fields using the exact training vocabulary (9 types; 5 input types: cookie/parameter/file/header/url; `exposes_session` ∈ {0,1}). Graph requests need 2–20 vulnerabilities with unique IDs.
+- `api/views.py` — three endpoints. Validation errors → 400, model-not-loaded → 503, unexpected → 500.
+- `api/tests.py` — 18 tests: `cd backend && python manage.py test api` → all pass.
 
-Create a Django project inside `ML Based Vuln Chain V2\` (or a sibling `backend\` folder — student's preference).
+#### `GET /api/health/`
+```json
+{ "status": "ok", "model_loaded": true }
+```
 
-#### Endpoint A: `POST /api/predict-pair/`
+#### `POST /api/predict-pair/`
 ```json
 // Request
 {
@@ -277,78 +299,63 @@ Create a Django project inside `ML Based Vuln Chain V2\` (or a sibling `backend\
     "integrity": "NONE",
     "availability": "NONE",
     "exposes_session": 1,
-    "input_type": "reflected"
+    "input_type": "parameter"
   },
   "vuln_b": { "...same 11 fields..." },
   "same_target": true
 }
 
 // Response
-{
-  "chainable": true,
-  "probability": 0.83
-}
+{ "chainable": true, "probability": 0.8312 }
 ```
 
-#### Endpoint B: `POST /api/build-attack-graph/`
+#### `POST /api/build-attack-graph/`
 ```json
 // Request
 {
   "vulnerabilities": [
-    {"id": "vuln-001", "type": "XSS", "...9 CVSS fields + exposes_session + input_type..."},
-    {"id": "vuln-002", "..."}
+    {"id": "<client uuid>", "type": "XSS", "...9 CVSS fields + exposes_session + input_type..."},
+    {"id": "<client uuid>", "..."}
   ],
   "same_target": true
 }
 
 // Response
 {
-  "top_paths": [...],
-  "longest_paths": [...]
+  "graph_stats": { "nodes": 3, "edges": 4, "threshold": 0.65, "total_paths": 6 },
+  "edges": [ { "source": "<id>", "target": "<id>", "probability": 0.82 } ],
+  "top_paths":     [ { "path": ["<id>", "<id>"], "hops": 1, "likelihood": 0.82, "impact": 0.45, "score": 0.31 } ],
+  "longest_paths": [ "...same shape, sorted by hops desc then score desc..." ]
 }
 ```
 
-**Implementation notes:**
-- Load `models/best_model_v2.joblib` and `models/feature_columns_v2.joblib` at app startup (not per-request).
-- Replicate the exact two-step encoding from `predict.py` inside the Django view. Do not call `predict.py` as a subprocess — import the logic directly or copy it into a `ml_utils.py` module.
-- Both endpoints are stateless. No database required for ML inference.
+### Step 3 — Flutter Frontend — ✅ DONE
 
----
+Lives in `frontend/` (package `vuln_chain_app`). Clean architecture per feature (`data/` → `domain/` → `presentation/`), `flutter_bloc`, `get_it` DI, `go_router`, `fpdart` `Either<String, T>` for errors, `equatable`, `shared_preferences`, `uuid`.
 
-### Step 3 — Flutter Frontend
+- **Routes:** `/` vulnerability inventory · `/add-vulnerability` · `/edit-vulnerability` (passes the entity via `extra`) · `/pair-analysis` · `/attack-graph`.
+- **Vulnerability form:** every one of the 10 dropdown fields must be explicitly chosen (no defaults) + the `exposes_session` switch. Dropdown vocab lives in `lib/core/constants/vuln_constants.dart` and **must stay in sync with `backend/api/serializers.py`**.
+- **`same_target`** is a single global switch on the inventory page, persisted, and sent with every pair/graph request.
+- **Attack graph page** auto-builds on open, shows graph stats, and tabs between Top Paths and Longest Paths. Each node chip is clickable and opens a full details dialog.
+- **Backend URL:** `lib/core/api/api_config.dart` → `http://127.0.0.1:8000/api` on Windows/web, `http://10.0.2.2:8000/api` on the Android emulator. Android manifest has `INTERNET` + `usesCleartextTraffic` for local HTTP.
+- **Connection errors** (backend not running) surface as a readable "Unable to connect to the server" message rather than a raw exception.
+- `flutter analyze` is clean.
+- `test/widget_test.dart` is still Flutter's default counter smoke test, left as-is on purpose. It does not exercise the real app and will fail if run; a failing `flutter test` is **not** a regression signal for this project.
 
-**Input form per vulnerability:**
-- `type` — dropdown (9 options)
-- `attack_vector` — dropdown (PHYSICAL / LOCAL / ADJACENT_NETWORK / NETWORK)
-- `attack_complexity` — dropdown (LOW / HIGH)
-- `privileges_required` — dropdown (NONE / LOW / HIGH)
-- `user_interaction` — dropdown (NONE / REQUIRED)
-- `scope` — dropdown (UNCHANGED / CHANGED)
-- `confidentiality` — dropdown (NONE / LOW / HIGH)
-- `integrity` — dropdown (NONE / LOW / HIGH)
-- `availability` — dropdown (NONE / LOW / HIGH)
-- `exposes_session` — toggle (0 / 1)
-- `input_type` — dropdown (options from the hand-set weights in generate_dataset_v2.py)
-
-**`same_target`** — single global toggle (applies to all pair/graph operations in a session).
-
-**Views needed:**
-1. Add / edit vulnerability list
-2. Pair analysis — select two vulns, call `/api/predict-pair/`, show result
-3. Attack graph — call `/api/build-attack-graph/` on the full list, visualise `top_paths` and `longest_paths`
-
-**ID generation:** Use UUID (`uuid` package) or simple incrementing client-side ID. No server-side ID assignment needed.
-
----
-
-### Step 4 — Testing with Realistic Inputs
+### Step 4 — Testing with Realistic Inputs — ⏳ PENDING
 
 Use manually entered findings from known vulnerable apps:
 - **DVWA** (Damn Vulnerable Web Application)
 - **OWASP Juice Shop**
 - **bWAPP**
 
-Look up their real CVSSv3 sub-metrics where available, or assign them by hand using the vulnerability's known behaviour. Automated scanner integration is out of scope; findings are entered manually.
+Look up their real CVSSv3 sub-metrics where available, or assign them by hand using the vulnerability's known behaviour. Automated scanner integration is out of scope; findings are entered manually. Record the inputs and the resulting pair predictions / attack paths — they become the case-study section of the report.
+
+### Step 5 — Report — ⏳ PENDING
+
+- Metrics: Section 4.6. Quality argument: Section 6 (not the F1 delta).
+- Be explicit about limitations (see `TECHNICAL_DEEP_DIVE.md` §9): no ground-truth chaining dataset; metrics measure rule reproduction.
+- Deviations from the synopsis to explain: DFS simple-path enumeration instead of Dijkstra (Section 4.7); XGBoost added to the three classifiers originally proposed; evaluation uses manually entered DVWA / Juice Shop / bWAPP findings rather than live exploitation.
 
 ---
 
@@ -356,20 +363,34 @@ Look up their real CVSSv3 sub-metrics where available, or assign them by hand us
 
 | Item | Detail |
 |---|---|
-| OS | Windows |
+| OS | Windows 11 |
 | Editor | VSCode |
 | Shell | PowerShell |
-| Working directory | Always `cd` into the relevant version folder before running scripts |
-| Python command | `python script.py` (not `python3`) |
+| Python | 3.14 in `venv/` at the repo root — created from the root `requirements.txt` |
+| Flutter | stable channel |
+| Working directory | Always `cd` into the relevant folder before running scripts (ML scripts use relative `models/` and `data/` paths) |
+| Python command | `python script.py` (not `python3`) with the venv activated |
 
-**Key pip packages:**
-```
-pandas  scikit-learn  joblib  networkx  requests  django  djangorestframework
+**Run everything:**
+```powershell
+# one-time
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# backend (terminal 1)
+cd backend
+python manage.py runserver
+
+# frontend (terminal 2)
+cd frontend
+flutter pub get
+flutter run -d windows      # or -d chrome, or an Android emulator
 ```
 
 **PowerShell note:** `curl` in PowerShell is an alias for `Invoke-WebRequest`. For HTTP debugging, use `curl.exe` explicitly.
 
-**NVD API key:** stored locally in a `.env` file (gitignored). It is used only by `fetch_nvd_data.py`, which does not need to be re-run.
+**NVD API key:** stored in `ml_engine/.env` (gitignored; see `.env.example`). It is used only by `fetch_nvd_data.py`, which does not need to be re-run.
 
 ---
 
@@ -381,16 +402,16 @@ pandas  scikit-learn  joblib  networkx  requests  django  djangorestframework
 | NVD data pull (1350 rows) | ✅ Done |
 | V2 chaining rules | ✅ Done |
 | V2 dataset generation (2000 rows) | ✅ Done |
-| V2 model training (RF, 53 features) | ✅ Done |
+| V2 model training (XGBoost selected, 53 features) | ✅ Done |
 | V2 predict.py | ✅ Done |
 | V2 build_attack_graph.py | ✅ Done |
 | Validation & cross-tab analysis | ✅ Done |
-| Refresh final metrics (Step 1) | ⏳ Pending |
-| Django REST API | ⏳ Pending |
-| Flutter frontend | ⏳ Pending |
-| Integration testing with DVWA/Juice Shop inputs | ⏳ Pending |
-| Report writing | ⏳ Pending |
+| Refresh final metrics (Step 1) | ✅ Done |
+| Django REST API (Step 2) | ✅ Done — 18/18 tests pass |
+| Flutter frontend (Step 3) | ✅ Done — `flutter analyze` clean |
+| Integration testing with DVWA/Juice Shop/bWAPP inputs (Step 4) | ⏳ Pending |
+| Report writing (Step 5) | ⏳ Pending |
 
 ---
 
-*End of handoff. The ML layer is solid. Focus is now entirely on the integration stack.*
+*End of handoff. The full stack works end to end. Focus is now on realistic test cases and the report.*

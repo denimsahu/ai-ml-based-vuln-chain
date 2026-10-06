@@ -2,12 +2,22 @@
 
 This directory contains the complete Machine Learning pipeline for vulnerability chaining prediction.
 
+## Dependencies
+
+There is no separate requirements file here. Install everything from the repo root:
+
+```bash
+cd ..                      # repo root
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
 ## Structure
 
 ```
 ml_engine/
-├── .env.example          ← NVD API key template (copy to .env)
-├── requirements.txt      ← Python dependencies
+├── .env.example          ← NVD API key template (copy to .env; only fetch_nvd_data.py reads it)
 ├── v1_baseline/          ← V1 proof-of-concept — DO NOT MODIFY
 │   ├── data/             ← 400-row synthetic dataset
 │   ├── models/           ← Trained V1 models (Random Forest best)
@@ -23,12 +33,12 @@ ml_engine/
     ├── models/
     │   ├── best_model_v2.joblib        ← XGBoost — production model
     │   ├── feature_columns_v2.joblib   ← 53 feature column names
+    │   ├── xgboost_v2.joblib           ← Same artifact as best_model_v2
     │   ├── random_forest_v2.joblib     ← Benchmark model
     │   ├── decision_tree_v2.joblib     ← Benchmark model
-    │   ├── logistic_regression_v2.joblib← Benchmark model
-    │   └── xgboost_v2.joblib           ← Same as best_model_v2
+    │   └── logistic_regression_v2.joblib← Benchmark model
     │
-    │ --- Core inference (USED BY DJANGO BACKEND) ---
+    │ --- Core inference (IMPORTED BY THE DJANGO BACKEND) ---
     ├── predict.py                ← Two-step encoding + pair prediction
     ├── build_attack_graph.py     ← NetworkX graph construction & scoring
     │
@@ -57,12 +67,12 @@ python build_attack_graph.py
 
 ## Optional Pipeline (only if retraining)
 
-These scripts do **not** need to run for the application to work. The trained models in `models/` are the final artifacts.
+These scripts do **not** need to run for the application to work. The trained models in `models/` are the final artifacts, and the official metrics in the docs were produced from them.
 
 ```bash
 cd ml_engine/v2_production
 
-# 1. Pull fresh NVD data (requires API key in .env)
+# 1. Pull fresh NVD data (requires API key in ml_engine/.env)
 python fetch_nvd_data.py
 
 # 2. Generate new synthetic dataset
@@ -72,9 +82,12 @@ python generate_dataset_v2.py
 python train_model_v2.py
 ```
 
+> Retraining overwrites `models/` and will change the reported metrics. Don't do this unless you intend to re-document them.
+
 ## How Django Uses This
 
-The Django backend imports the inference logic and model artifacts:
-- **Model files:** `ml_engine/v2_production/models/best_model_v2.joblib` and `feature_columns_v2.joblib`
-- **Encoding logic:** The two-step encoding (ordinal mapping → one-hot) from `predict.py` is replicated in Django's service layer
-- Models are loaded **once at startup** via Django's `AppConfig.ready()` hook
+`backend/api/ml_service.py` adds `ml_engine/v2_production/` to `sys.path` and imports `predict.py` and `build_attack_graph.py` directly, so there is exactly one copy of the encoding logic:
+
+- **Model files:** `models/best_model_v2.joblib` and `models/feature_columns_v2.joblib`, loaded **once at startup** via Django's `AppConfig.ready()` hook.
+- **Encoding:** `predict.prepare_input()` (ordinal ranks first, then one-hot, then reindex to the 53 training columns).
+- **Graph:** `build_attack_graph.score_all_pairs()`, `enumerate_paths()`, `top_paths_by_score()`, `longest_paths()`.

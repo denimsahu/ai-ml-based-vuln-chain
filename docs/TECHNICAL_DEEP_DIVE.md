@@ -316,14 +316,15 @@ The system is designed around a client-server architecture tailored for security
 
 **Backend (Django):**
 - Exposes REST APIs:
+  - `GET /api/health/`: Reports whether the backend is up and the model loaded.
   - `POST /api/predict-pair/`: Takes two vulnerabilities and returns a prediction and probability.
-  - `POST /api/build-attack-graph/`: Takes a list of vulnerabilities, evaluates all pairs, builds the graph, and returns both `top_paths` and `longest_paths`.
+  - `POST /api/build-attack-graph/`: Takes a list of vulnerabilities, evaluates all ordered pairs, builds the graph, and returns `graph_stats`, the retained `edges`, and both `top_paths` and `longest_paths`.
 - The backend loads the trained `best_model_v2.joblib` and `feature_columns_v2.joblib` artifacts into memory at startup. It utilizes the exact same two-step encoding process used during training to process incoming JSON requests.
 
 **Frontend (Flutter):**
 - Designed for penetration testers. Because the V2 model requires granular CVSS sub-metrics for highly accurate predictions, the UI demands explicit data entry for all 9 fields per vulnerability.
 - There is no simplified "tier" system; high data-entry effort is expected and justified for professional use cases where accuracy is paramount.
-- The UI calls the backend endpoints and visually renders the ranked attack paths.
+- The UI calls the backend endpoints and visually renders the ranked attack paths. It is implemented as a Flutter app (clean architecture + BLoC) with three screens: vulnerability inventory, pair analysis, and attack graph; the inventory and the global `same_target` flag persist locally on the device.
 
 ---
 
@@ -340,4 +341,4 @@ As with any ML system, it is critical to understand its limitations alongside it
 - **Industry Standard Rules:** The V2 rules translate the official CVSS v3.1 specification directly into chaining logic. This is defensible and aligns with practitioner standards.
 - **Proven Granularity:** The 11.2% relabeling rate in validation proves that adding raw CVSS sub-metrics provides real discriminative power, catching edge cases that generic type-based heuristics miss.
 - **Algorithmic Honesty:** The dual-output ranking correctly addresses the mathematical decay bias, ensuring long chains are surfaced to the user.
-- **Appropriate Trade-offs:** The Random Forest model's high Recall ensures it over-flags potential chains rather than missing them—the correct risk profile for a cybersecurity tool.
+- **Appropriate Trade-offs:** The selected XGBoost model keeps Recall high (85.9%) while also lifting Precision (87.9%), so it still errs toward flagging potential chains rather than missing them—the correct risk profile for a cybersecurity tool—without the extra false positives of the Random Forest candidate.
