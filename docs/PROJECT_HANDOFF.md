@@ -1,6 +1,6 @@
 # PROJECT HANDOFF — ML-Based Vulnerability Chaining for Web App Pentesting
 
-> **Last updated:** 2026-10-06  
+> **Last updated:** 2026-11-17  
 > **Purpose:** project status, design decisions, API contract and how to run everything.
 
 ---
@@ -9,7 +9,7 @@
 
 **Full title:** AI and ML-Based Vulnerability Chaining for Web Application Penetration Testing  
 **Degree:** MCA Semester 4 capstone, JAIN (Deemed-to-be University), Bengaluru  
-**Status (2026-10-06):** ML engine, Django REST backend and Flutter frontend are all **complete**. Remaining work is integration testing with realistic inputs (Step 4) and the final report (Step 5).  
+**Status (2026-11-17):** ML engine, Django REST backend and Flutter frontend are all **complete**. Step 4 is **done**: the DVWA / bWAPP / Juice Shop case studies were run in the app, every number matched the sheets, and 43 screenshots are saved under `docs/case_study/screenshots/`. The final report (Step 5) is still to write.  
 
 **Core idea:**
 1. Accept a list of identified web vulnerabilities (each described by CVSS v3.1 sub-metrics).
@@ -31,7 +31,12 @@ ML based Vuln Chain/                          ← repo root (origin: github.com/
 ├── docs/
 │   ├── MCA Project Synopsis.pdf              ← original Semester 2 "Project-I" proposal (Sept 2025)
 │   ├── PROJECT_HANDOFF.md                    ← this file
-│   └── TECHNICAL_DEEP_DIVE.md
+│   ├── TECHNICAL_DEEP_DIVE.md
+│   └── case_study/                           ← Step 4 data-entry sheets + expected results
+│       ├── dvwa_findings.md
+│       ├── bwapp_findings.md
+│       ├── juiceshop_findings.md             (also holds the cross-case summary table)
+│       └── screenshots/{dvwa,bwapp,juiceshop}/  ← in-app results, 2880 px PNGs
 ├── ml_engine/
 │   ├── README.md
 │   ├── .env.example                          ← NVD API key template (.env itself is gitignored)
@@ -342,20 +347,38 @@ Lives in `frontend/` (package `vuln_chain_app`). Clean architecture per feature 
 - `flutter analyze` is clean.
 - `test/widget_test.dart` is still Flutter's default counter smoke test, left as-is on purpose. It does not exercise the real app and will fail if run; a failing `flutter test` is **not** a regression signal for this project.
 
-### Step 4 — Testing with Realistic Inputs — ⏳ PENDING
+### Step 4 — Testing with Realistic Inputs — ✅ DONE
 
-Use manually entered findings from known vulnerable apps:
-- **DVWA** (Damn Vulnerable Web Application)
-- **OWASP Juice Shop**
-- **bWAPP**
+Manually entered findings from three known vulnerable apps:
+- **DVWA** (Damn Vulnerable Web Application) — `docs/case_study/dvwa_findings.md`
+- **bWAPP** — `docs/case_study/bwapp_findings.md`
+- **OWASP Juice Shop** — `docs/case_study/juiceshop_findings.md`
 
-Look up their real CVSSv3 sub-metrics where available, or assign them by hand using the vulnerability's known behaviour. Automated scanner integration is out of scope; findings are entered manually. Record the inputs and the resulting pair predictions / attack paths — they become the case-study section of the report.
+CVSS v3.1 vectors are assigned by hand from each vulnerability's documented behaviour and cross-checked against typical NVD vectors for the same CWE. Automated scanner integration is out of scope; findings are entered manually.
+
+**Done:** all three sheets — finding sets, expected chains (rule result + ML probability, validated against `best_model_v2.joblib`), gate demonstrations, curated graph subsets, and a cross-case summary (end of the Juice Shop sheet).
+
+**In-app run (2026-11-17):** all findings were loaded into the app (Flutter web build + Django backend) and every documented pair (27) and graph (6) was run through the app's Pair Analysis and Attack Graph screens. **Every number matched the sheets exactly.** Each sheet now ends with a "Results in the app" section and a screenshot index; the PNGs are in `docs/case_study/screenshots/<app>/`. The findings were written directly into the app's local storage (same format the form saves, IDs matching the sheets) rather than typed in. One correction came out of the run: for DVWA and bWAPP, the Stored XSS → Weak Session → IDOR → File Upload path is #2 in Longest Paths, not #1. The sheets now say so.
+
+**Optional, not done:** hands-on exploitation inside running DVWA / bWAPP / Juice Shop instances to confirm the hand-assigned vectors.
+
+**Re-running the app in a browser:** start the backend with `python backend/manage.py runserver 127.0.0.1:8000`, build the web app with `flutter build web --release --no-web-resources-cdn` (in `frontend/`), then serve it with `python -m http.server 8080 --bind 127.0.0.1 --directory frontend/build/web` and open http://127.0.0.1:8080.
 
 ### Step 5 — Report — ⏳ PENDING
 
 - Metrics: Section 4.6. Quality argument: Section 6 (not the F1 delta).
 - Be explicit about limitations (see `TECHNICAL_DEEP_DIVE.md` §9): no ground-truth chaining dataset; metrics measure rule reproduction.
-- Deviations from the synopsis to explain: DFS simple-path enumeration instead of Dijkstra (Section 4.7); XGBoost added to the three classifiers originally proposed; evaluation uses manually entered DVWA / Juice Shop / bWAPP findings rather than live exploitation.
+- Deviations from the synopsis to explain:
+  - DFS simple-path enumeration instead of Dijkstra (Section 4.7).
+  - XGBoost added to the three classifiers originally proposed.
+  - Evaluation uses manually entered DVWA / Juice Shop / bWAPP findings rather than live exploitation.
+  - **No cross-validation.** Synopsis §3.3.4 promises it; `train_model_v2.py` uses a single stratified 80/20 split (`random_state=42`). Either add a k-fold run or state this plainly.
+  - **The rule layer does not check the model's output at runtime.** Synopsis §3.1 says rule-based logic is "used to validate ML predictions". In the build, the rules label the training data, and the attack graph is driven only by model probabilities (see the DVWA sheet: D6 → D5 is rule-chainable but gets no edge). Explain this, or cite the bWAPP sheet's future-work idea of letting the rules override the model for known chains.
+  - **Feature set changed.** The synopsis lists aggregate features (exploitability score, impact score, auth required, privilege level). V2 uses the 8 raw CVSS v3.1 sub-metrics instead — an improvement, but say so.
+- Synopsis issues not to carry into the report:
+  - Ou et al. is cited as 2005 in the text but 2006 (the CCS scalability paper) in the references. MulVAL itself is Ou, Govindavajhala & Appel, USENIX Security 2005.
+  - Wang et al. "k-Zero Day Safety" is cited as 2008; the linked Springer chapter is ESORICS 2010.
+  - The "Indigenous Research (Pakistan Context)" section does not fit a JAIN (Bengaluru) submission; replace it with Indian context (e.g. CERT-In, the DPDP Act 2023).
 
 ---
 
@@ -409,9 +432,10 @@ flutter run -d windows      # or -d chrome, or an Android emulator
 | Refresh final metrics (Step 1) | ✅ Done |
 | Django REST API (Step 2) | ✅ Done — 18/18 tests pass |
 | Flutter frontend (Step 3) | ✅ Done — `flutter analyze` clean |
-| Integration testing with DVWA/Juice Shop/bWAPP inputs (Step 4) | ⏳ Pending |
+| Case-study sheets for DVWA/bWAPP/Juice Shop (Step 4) | ✅ Done — model-validated |
+| In-app case-study runs + screenshots (Step 4) | ✅ Done — all 27 pairs and 6 graphs match |
 | Report writing (Step 5) | ⏳ Pending |
 
 ---
 
-*End of handoff. The full stack works end to end. Focus is now on realistic test cases and the report.*
+*End of handoff. The full stack works end to end and the case studies are run and screenshotted. Focus is now the report.*

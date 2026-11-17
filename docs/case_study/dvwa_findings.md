@@ -83,8 +83,15 @@ So a pair can read "chainable" in pair analysis yet not appear as a graph edge.
 | D1 → D8 (Reflected XSS → Weak Session) | script reads the weak session cookie → account takeover | Rule 2 + Rule 6 | True | 0.960 | **edge** |
 | D2 → D8 (Stored XSS → Weak Session) | stored script harvests session cookies of viewers | Rule 2 | True | 0.766 | **edge** |
 | D3 → D9 (SQLi → IDOR) | dump credentials, reuse them to reach a privileged object | Rule 3 (grantor gives credential material, target PR ≤ LOW) | True | 0.983 | **edge** |
+| D7 → D8 (CSRF → Weak Session) | forged request changes the victim's account while the unauthenticated session flaw hands over the session → account takeover | Rule 5 (CSRF UI REQUIRED, Weak Session PR NONE) | True | 0.710 | **edge** |
 | D10 → D3 (Open Redirect → SQLi) | no mechanism links them | none fires | False | 0.202 | not chainable (negative case) |
 | D7 → D5 (CSRF → LFI) | CSRF changes state, LFI reads files; no shared mechanism | none fires | False | 0.279 | not chainable (negative case) |
+
+> Note on D7 → D8: D7 and D8 use the same vectors as bWAPP's B7 and B8, so this
+> pair gives the same result in both apps, including the Rule 5 gate (re-enter D8
+> with `PR = LOW` → rule False, ML prob 0.324, edge gone). The bWAPP sheet presents
+> that gate demo so that each sheet shows a different gate; it works equally well
+> here.
 
 > Note on D1 → D8: it is chainable for **two** reasons — Rule 2 (the XSS crosses
 > the boundary and the partner exposes a session) *and* Rule 6 (both ends need no
@@ -145,10 +152,14 @@ Validated output for that subset:
 - nodes = 5, edges = 9 of 20 possible, total paths = 27.
 - Strongest edges: D9↔D2, D9↔D6 (~0.94), D9↔D5 (~0.91), D9↔D8 (~0.87), D2→D8 (0.77).
   D9 (IDOR) acts as the hub.
-- **Longest path (the headline narrative):**
-  **D2 → D8 → D9 → D6** — Stored XSS → Weak Session → IDOR → File Upload,
-  3 hops, score ≈ 0.38. A low-severity entry point escalating toward a
-  code-execution-capable upload: the compound risk a flat scanner list misses.
+- **Longest Paths tab, as the app ranks it.** The top entries are all 3 hops, so
+  they are ordered by score:
+  1. **D6 → D9 → D2 → D8** — File Upload → IDOR → Stored XSS → Weak Session, score 0.413.
+  2. **D2 → D8 → D9 → D6** — Stored XSS → Weak Session → IDOR → File Upload,
+     score 0.379. **This is the headline narrative for the report:** a
+     low-severity entry point escalating toward a code-execution-capable upload,
+     the compound risk a flat scanner list misses. It is #2 on the screen, not #1.
+- **Top Paths tab #1:** D9 → D6 (IDOR → File Upload), 1 hop, score 0.796.
 
 Note the model does **not** draw a direct D6 → D5 (File Upload → LFI) edge
 (prob 0.56 < 0.65), even though the rule calls that pair chainable. Mention this
@@ -165,9 +176,48 @@ Capture from the VulnChain app:
 3. One gate demonstration (D2 scope CHANGED vs UNCHANGED): two pair-analysis
    screenshots showing the probability drop.
 4. The attack-graph screenshot: graph stats, Top Paths, Longest Paths, with the
-   D2 → D8 → D9 → D6 path pointed out.
+   D2 → D8 → D9 → D6 path pointed out (#2 in Longest Paths).
 
 > All probabilities in this document were produced by running the exact vectors
 > through `best_model_v2.joblib`, so the app should reproduce them closely. If a
 > value differs, check that the finding was entered field-for-field as the table
 > specifies.
+
+---
+
+## Results in the app (run 2026-11-17)
+
+Every finding above was loaded into the VulnChain app (Flutter web build, Django
+backend on `127.0.0.1:8000`). Every pair and graph in this sheet was then run
+through the app's own Pair Analysis and Attack Graph screens. **The app reproduced
+every documented number exactly.**
+
+| Check | Sheet | App |
+|---|---|---|
+| 8 pair predictions | as in the tables above | identical to 0.1% (e.g. D2 → D8 76.6%, D7 → D8 71.0%, D2-unch → D8 59.9%) |
+| Full graph (10 findings) | 48 edges, 3,793 paths | 10 nodes, 48 edges, 3,793 paths |
+| Curated graph (5 findings) | 9 edges, 27 paths | 5 nodes, 9 edges, 27 paths |
+
+**How the findings were entered:** they were written straight into the app's local
+storage in the same format the Add Vulnerability form saves, rather than clicked
+through 10 dropdowns per finding. The IDs were set to D1–D10 so the screenshots
+match this sheet. Screenshot 12 shows a stored finding (D6) open in the
+vulnerability form with every field populated. For the scope-gate demo, the
+second version of D2 was added as its own finding, `D2-unch`.
+
+Screenshots are in `screenshots/dvwa/` (2880 px wide):
+
+| File | Shows |
+|---|---|
+| `01-inventory-all-findings.png` | All 10 findings plus `D2-unch`, same_target on |
+| `02`–`08-pair-*.png` | The seven pairs in "Chains to expect" |
+| `09-pair-D2-unch-to-D8.png` | Scope gate: D2 with scope UNCHANGED → 59.9% (compare 76.6% in `04`) |
+| `10-graph-all-findings.png` | Full 10-finding graph stats (the dense "hairball" case) |
+| `11-inventory-curated.png` | Curated 5-finding subset |
+| `12-vulnerability-form-D6.png` | D6 open in the vulnerability form |
+| `13-graph-curated-top-paths.png` | Curated graph, Top Paths tab |
+| `14-graph-curated-longest-paths.png` | Curated graph, Longest Paths tab (D2 → D8 → D9 → D6 is #2) |
+
+**Not done:** hands-on exploitation inside a running DVWA instance. The vectors
+here are classified from DVWA's documented behaviour; confirming them in DVWA
+itself would be optional extra evidence.

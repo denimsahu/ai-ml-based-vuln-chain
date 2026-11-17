@@ -45,7 +45,8 @@ ai-ml-based-vuln-chain/           ← Monorepo root
 ├── docs/                         ← Project documentation
 │   ├── MCA Project Synopsis.pdf
 │   ├── PROJECT_HANDOFF.md        ← Status, decisions, API contract, next steps
-│   └── TECHNICAL_DEEP_DIVE.md    ← How the ML and graph layers work
+│   ├── TECHNICAL_DEEP_DIVE.md    ← How the ML and graph layers work
+│   └── case_study/               ← DVWA / bWAPP / Juice Shop findings + expected results
 │
 ├── ml_engine/                    ← AI/ML research & training pipeline
 │   ├── README.md
@@ -128,7 +129,7 @@ python build_attack_graph.py         # Build a demo attack graph
 
 ## Status
 
-ML engine, backend and frontend are complete and working end to end. Remaining: integration testing with hand-entered findings from DVWA / OWASP Juice Shop / bWAPP, and the final report. See `docs/PROJECT_HANDOFF.md`.
+ML engine, backend and frontend are complete and working end to end. Case studies for DVWA / bWAPP / OWASP Juice Shop have been run in the app; every result matched the sheets, and the screenshots are in `docs/case_study/screenshots/`. Remaining: the final report. See `docs/PROJECT_HANDOFF.md`.
 
 ## License
 

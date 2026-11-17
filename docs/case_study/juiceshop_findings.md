@@ -118,13 +118,47 @@ login-bypass SQLi is high-impact and links widely), paths = 119.
 
 ---
 
+## Results in the app (run 2026-11-17)
+
+Every finding above was loaded into the VulnChain app, and every pair and graph
+in this sheet was run through the app's Pair Analysis and Attack Graph screens.
+**The app reproduced every documented number exactly**, including the 4-hop
+longest path.
+
+| Check | Sheet | App |
+|---|---|---|
+| 9 pair predictions | as in the table above | identical to 0.1% (e.g. J9 → J10 53.9% chainable, J7 → J10 41.7% not chainable) |
+| Full graph (10 findings) | 40 edges, 1,921 paths | 10 nodes, 40 edges, 1,921 paths |
+| Curated graph (5 findings) | 15 edges, 119 paths | 5 nodes, 15 edges, 119 paths |
+| Longest path | J9 → J4 → J2 → J3 → J5 | #1 in Longest Paths, 4 hops, score 0.338 |
+| Top path | — | J3 → J4 (SQLi → IDOR), 1 hop, score 0.639 |
+
+Findings were loaded into the app's local storage in the format its form saves,
+with IDs J1–J10 to match this sheet (see the DVWA sheet for the form screenshot).
+
+Screenshots are in `screenshots/juiceshop/` (2880 px wide):
+
+| File | Shows |
+|---|---|
+| `01-inventory-all-findings.png` | All 10 findings |
+| `02`–`10-pair-*.png` | The nine pairs in "Chains to expect" |
+| `06-pair-J9-to-J10.png` / `07-pair-J7-to-J10.png` | The two-way disagreement: model too loose (53.9%) and too strict (41.7%) |
+| `11-graph-all-findings.png` | Full 10-finding graph stats |
+| `12-inventory-curated.png` | Curated 5-finding subset |
+| `13-graph-curated-top-paths.png` | Curated graph, Top Paths tab |
+| `14-graph-curated-longest-paths.png` | Curated graph, Longest Paths tab (J9 → J4 → J2 → J3 → J5 is #1) |
+
+**Not done:** hands-on exploitation inside a running Juice Shop instance (optional).
+
+---
+
 ## Cross-case summary (for the results chapter)
 
 | Signature chain | DVWA | bWAPP | Juice Shop |
 |-----------------|------|-------|------------|
 | XSS → Weak Session (Rule 2) | ✅ strong | ✅ strong | ✅ strong |
 | SQLi → IDOR (Rule 3) | ✅ strong | ✅ strong | ✅ strong |
-| CSRF → Weak Session (Rule 5) | — | ✅ clean gate | ✅ strong |
+| CSRF → Weak Session (Rule 5) | ✅ strong | ✅ clean gate | ✅ strong |
 | File Upload → LFI (Rule 1) | rule ✓, below edge | rule ✓, below edge | rule ✗ (no RCE), model over-flags |
 | SSRF → LFI/Upload (Rule 4) | n/a (no SSRF) | rule ✓, model under-flags | rule ✓, model under-flags |
 | Negative pairs (no rule) | ✅ correctly low | ✅ correctly low | ✅ correctly low |

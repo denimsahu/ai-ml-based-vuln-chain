@@ -35,7 +35,7 @@ In Machine Learning, training a supervised classification model requires a datas
 **There is no public dataset that labels vulnerability pairs as chainable or not chainable.** Public databases like the National Vulnerability Database (NVD) score vulnerabilities in isolation. 
 
 To solve this, we used **Knowledge-Based Synthetic Data Generation** (sometimes called programmatic labeling).
-1. We encoded known cybersecurity attack patterns into programmatic rules written by security experts.
+1. We encoded known web attack patterns (drawn from OWASP guidance and public bug-bounty write-ups, and gated on the CVSS v3.1 specification) into hand-written programmatic rules.
 2. We generated thousands of randomized pairs of vulnerabilities.
 3. We used the programmatic rules to automatically label these pairs as `chainable (1)` or `not chainable (0)`.
 4. We injected ~7% random label noise (flipping labels arbitrarily) to simulate the messiness of the real world and prevent the ML model from perfectly memorizing the rules.
