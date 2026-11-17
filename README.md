@@ -48,6 +48,12 @@ ai-ml-based-vuln-chain/           ← Monorepo root
 │   ├── TECHNICAL_DEEP_DIVE.md    ← How the ML and graph layers work
 │   └── case_study/               ← DVWA / bWAPP / Juice Shop findings + expected results
 │
+├── report/                       ← Final project report (Word document)
+│
+├── supporting_material/          ← Not part of the project itself (mostly kept local)
+│   ├── college_session_2026-08-08/ ← Session recording + transcript
+│   └── sample_reports/           ← Older sample reports, for format reference
+│
 ├── ml_engine/                    ← AI/ML research & training pipeline
 │   ├── README.md
 │   ├── .env.example              ← NVD API key template

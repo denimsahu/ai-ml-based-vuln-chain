@@ -67,5 +67,21 @@ frontend/windows/flutter/ephemeral/
 frontend/linux/flutter/ephemeral/
 frontend/web/flutter_service_worker.js
 
-# Sample reports (other students' work, kept locally for format reference only)
-Sample Reports/
+# ==============================================================================
+# Supporting material (college session recording, transcript, other students'
+# sample reports). Kept locally for reference only.
+# ==============================================================================
+supporting_material/*
+
+# Videos anywhere (large)
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+
+# ==============================================================================
+# Report (build scripts and exported PDF stay local)
+# ==============================================================================
+report/_build/
+report/*.pdf
