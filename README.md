@@ -135,7 +135,7 @@ python build_attack_graph.py         # Build a demo attack graph
 
 ## Status
 
-ML engine, backend and frontend are complete and working end to end. Case studies for DVWA / bWAPP / OWASP Juice Shop have been run in the app; every result matched the sheets, and the screenshots are in `docs/case_study/screenshots/`. Remaining: the final report. See `docs/PROJECT_HANDOFF.md`.
+ML engine, backend and frontend are complete and working end to end. Case studies for DVWA / bWAPP / OWASP Juice Shop have been run in the app; every result matched the sheets, and the screenshots are in `docs/case_study/screenshots/`. The final report is in `report/`. See `docs/PROJECT_HANDOFF.md` for full status.
 
 ## License
 

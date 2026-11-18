@@ -1,6 +1,6 @@
 # PROJECT HANDOFF — ML-Based Vulnerability Chaining for Web App Pentesting
 
-> **Last updated:** 2026-11-17  
+> **Last updated:** 2026-11-18  
 > **Purpose:** project status, design decisions, API contract and how to run everything.
 
 ---
@@ -9,8 +9,7 @@
 
 **Full title:** AI and ML-Based Vulnerability Chaining for Web Application Penetration Testing  
 **Degree:** MCA Semester 4 capstone, JAIN (Deemed-to-be University), Bengaluru  
-**Status (2026-11-17):** ML engine, Django REST backend and Flutter frontend are all **complete**. Step 4 is **done**: the DVWA / bWAPP / Juice Shop case studies were run in the app, every number matched the sheets, and 43 screenshots are saved under `docs/case_study/screenshots/`. The final report (Step 5) is still to write.  
-
+**Status (2026-11-18):** ML engine, Django REST backend and Flutter frontend are all **complete**. The DVWA / bWAPP / Juice Shop case studies were run in the app, every number matched the sheets, and 43 screenshots are saved under `docs/case_study/screenshots/`. The final report is written (`report/`), reviewed by the guide, and his changes are applied.  
 **Core idea:**
 1. Accept a list of identified web vulnerabilities (each described by CVSS v3.1 sub-metrics).
 2. Use a trained ML model to predict which pairs are chainable.
@@ -364,7 +363,11 @@ CVSS v3.1 vectors are assigned by hand from each vulnerability's documented beha
 
 **Re-running the app in a browser:** start the backend with `python backend/manage.py runserver 127.0.0.1:8000`, build the web app with `flutter build web --release --no-web-resources-cdn` (in `frontend/`), then serve it with `python -m http.server 8080 --bind 127.0.0.1 --directory frontend/build/web` and open http://127.0.0.1:8080.
 
-### Step 5 — Report — ⏳ PENDING
+### Step 5 — Report — ✅ DONE
+
+The report (`report/Project_Report_draft.docx`, JAIN CDOE June 2026 format, 66 pages) covers all the points below. It was emailed to the guide for review; he asked for two changes (guide name on the certificate, no Preamble divider page), both applied. Upload the PDF on the exam portal on exam day.
+
+Points the report addresses:
 
 - Metrics: Section 4.6. Quality argument: Section 6 (not the F1 delta).
 - Be explicit about limitations (see `TECHNICAL_DEEP_DIVE.md` §9): no ground-truth chaining dataset; metrics measure rule reproduction.
@@ -434,8 +437,8 @@ flutter run -d windows      # or -d chrome, or an Android emulator
 | Flutter frontend (Step 3) | ✅ Done — `flutter analyze` clean |
 | Case-study sheets for DVWA/bWAPP/Juice Shop (Step 4) | ✅ Done — model-validated |
 | In-app case-study runs + screenshots (Step 4) | ✅ Done — all 27 pairs and 6 graphs match |
-| Report writing (Step 5) | ⏳ Pending |
+| Report writing (Step 5) | ✅ Done — reviewed by the guide |
 
 ---
 
-*End of handoff. The full stack works end to end and the case studies are run and screenshotted. Focus is now the report.*
+*The full stack works end to end, the case studies are run and screenshotted, and the report is complete.*
