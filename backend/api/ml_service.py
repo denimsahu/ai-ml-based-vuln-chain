@@ -7,7 +7,8 @@ Django views to call.
 
 Design decisions:
 - Imports predict.py and build_attack_graph.py from ml_engine/v2_production/
-  directly via sys.path manipulation (not subprocess), per PROJECT_HANDOFF.
+  directly via sys.path manipulation (not subprocess), so there is one
+  source of truth for the encoding.
 - Model artifacts are loaded once — not per-request.
 - Exposes two functions: predict_pair() and build_attack_graph().
 """

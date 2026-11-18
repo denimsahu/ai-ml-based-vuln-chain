@@ -1,13 +1,16 @@
+# Tested with Python 3.14. Versions are pinned to the ones the project was
+# built and tested with, so the trained model and results reproduce exactly.
+
 # ML Engine
-pandas
-scikit-learn
-joblib
-networkx
-xgboost
-requests
-python-dotenv
+pandas==3.0.5
+scikit-learn==1.9.1
+joblib==1.6.0
+networkx==3.6.1
+xgboost==3.4.1
+requests==2.34.2
+python-dotenv==1.2.3
 
 # Django Backend
-django
-djangorestframework
-django-cors-headers
+django==6.1.1
+djangorestframework==3.18.1
+django-cors-headers==4.9.0

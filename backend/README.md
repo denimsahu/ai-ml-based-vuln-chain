@@ -104,4 +104,4 @@ backend/
     └── tests.py
 ```
 
-The encoding logic is **not** copied into Django — `ml_service.py` imports the exact functions used in training, so the backend can never drift from the model. See `docs/PROJECT_HANDOFF.md` §7 and `docs/TECHNICAL_DEEP_DIVE.md` §6 for the ML details.
+The encoding logic is **not** copied into Django — `ml_service.py` imports the exact functions used in training, so the backend can never drift from the model. See `docs/TECHNICAL_DEEP_DIVE.md` §5–6 for the ML details.

@@ -20,7 +20,7 @@ V2's per-vulnerability schema (9 fields, vs. V1's 7):
     input_type            (string: cookie/parameter/file/header/url)
 
 This is richer than V1's 7-field schema (which used two aggregate
-cvss_exploit/cvss_impact numbers) -- see PROJECT_HANDOFF for why.
+cvss_exploit/cvss_impact numbers) -- see docs/TECHNICAL_DEEP_DIVE.md §5 for why.
 """
 
 import pandas as pd

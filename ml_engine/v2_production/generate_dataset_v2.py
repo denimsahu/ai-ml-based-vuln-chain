@@ -25,7 +25,7 @@ import pandas as pd
 REAL_DATA_PATH = "data/nvd_real_cvss_data.csv"
 OUTPUT_PATH = "data/vuln_pairs_dataset_v2.csv"
 
-N_ROWS = 2000          # target dataset size (handoff target: 1500-3000)
+N_ROWS = 2000          # target dataset size (planned range: 1500-3000)
 SAME_TARGET_PROB = 0.75  # P(both vulns in this pair share a target/app)
 NOISE_RATE = 0.07        # matches V1's noise rate
 

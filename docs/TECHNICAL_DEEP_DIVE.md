@@ -322,7 +322,7 @@ The system is designed around a client-server architecture tailored for security
 - The backend loads the trained `best_model_v2.joblib` and `feature_columns_v2.joblib` artifacts into memory at startup. It utilizes the exact same two-step encoding process used during training to process incoming JSON requests.
 
 **Frontend (Flutter):**
-- Designed for penetration testers. Because the V2 model requires granular CVSS sub-metrics for highly accurate predictions, the UI demands explicit data entry for all 9 fields per vulnerability.
+- Designed for penetration testers. Because the V2 model requires granular CVSS sub-metrics for highly accurate predictions, the form asks for every field explicitly: ten drop-downs (type, the eight CVSS sub-metrics and input type) plus the exposes-session switch, with no defaults.
 - There is no simplified "tier" system; high data-entry effort is expected and justified for professional use cases where accuracy is paramount.
 - The UI calls the backend endpoints and visually renders the ranked attack paths. It is implemented as a Flutter app (clean architecture + BLoC) with three screens: vulnerability inventory, pair analysis, and attack graph; the inventory and the global `same_target` flag persist locally on the device.
 
