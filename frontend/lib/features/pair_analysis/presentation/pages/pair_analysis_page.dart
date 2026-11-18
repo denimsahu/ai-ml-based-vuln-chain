@@ -25,6 +25,21 @@ class _PairAnalysisPageState extends State<PairAnalysisPage> {
   Vulnerability? _selectedB;
 
   @override
+  void initState() {
+    super.initState();
+    // The bloc lives for the whole app, so clear the result from a previous visit.
+    context.read<PairAnalysisBloc>().add(const PairAnalysisReset());
+  }
+
+  void _select(Vulnerability? next, {required bool isA}) {
+    final previous = isA ? _selectedA : _selectedB;
+    if (previous?.id == next?.id) return;
+    setState(() => isA ? _selectedA = next : _selectedB = next);
+    // A result shown for the old pair would be misleading for the new one.
+    context.read<PairAnalysisBloc>().add(const PairAnalysisReset());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -117,7 +132,7 @@ class _PairAnalysisPageState extends State<PairAnalysisPage> {
                         value: _selectedA,
                         items: vulns,
                         excludeId: _selectedB?.id,
-                        onChanged: (v) => setState(() => _selectedA = v),
+                        onChanged: (v) => _select(v, isA: true),
                         color: const Color(0xFF00E5FF),
                       );
 
@@ -128,7 +143,7 @@ class _PairAnalysisPageState extends State<PairAnalysisPage> {
                         value: _selectedB,
                         items: vulns,
                         excludeId: _selectedA?.id,
-                        onChanged: (v) => setState(() => _selectedB = v),
+                        onChanged: (v) => _select(v, isA: false),
                         color: const Color(0xFF7C4DFF),
                       );
 

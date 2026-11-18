@@ -23,3 +23,8 @@ class PredictPairRequested extends PairAnalysisEvent {
   @override
   List<Object?> get props => [vulnA, vulnB, sameTarget];
 }
+
+/// Clear any previous result, e.g. when the page opens or the selection changes.
+class PairAnalysisReset extends PairAnalysisEvent {
+  const PairAnalysisReset();
+}
